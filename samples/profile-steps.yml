@@ -1,0 +1,163 @@
+# Steps for the samples-profile agent (agents/samples-profile.md), asked one at a time by scripts/samples.py,
+# once per kind of section and once for the article level. Same keys as article-steps.yml. The script
+# fills {{record_forms}} and {{rules}} (the skill's and the project's rules for the author, with IDs).
+# `{{examples}}` is replaced by the part of profile-examples.md under `## <step id>`.
+
+confirm: >
+  Are you sure there are no more? Go through the observations once more. If there are more, send the
+  complete set of records again, including the ones you already sent; if there are none, send the
+  same records again.
+
+record_forms: |
+  Record forms (`why:` and `text:` each start a line; `text` may run on for several lines):
+
+  <merge ids="A1-K2, A2-K5, A3-K1">
+  why: what the observations share
+  text: the venue observation that replaces them, with quotations from more than one article
+  </merge>
+
+  <contradiction ids="A1-K3, A3-K2 | A2-K1">
+  why: what separates the articles in the two groups, or what you tried and found no separation
+  text: the venue observation
+  </contradiction>
+
+  <departure article="A2" from="A1-K2, A3-K1" checked="yes or no">
+  why: what that article does instead and, if visible, why; or that nothing is reported and you did not read it
+  text: the departure as the profile will state it
+  </departure>
+
+  <keep ids="A1-K3, A2-K3">
+  why: what a writer who did not know this would do, and why the venue's readers would notice
+  </keep>
+
+  <covered ids="A1-K4, A2-K2" rule="S1">
+  why: how the rule says the same thing at the same specificity
+  </covered>
+
+  <rule id="M18" change="scope" sections="intro, conclusion">
+  why: what the venue does that narrows the rule
+  text: one sentence for the rule's notes
+  </rule>
+
+  <rule id="M18" change="exception">
+  why: what the venue does that the rule must allow
+  text: the exception clause, as the rule will carry it
+  </rule>
+
+  <rule id="S23" change="off">
+  why: what the venue does instead
+  text: one sentence for the rule's notes
+  </rule>
+
+  <rule id="new" change="new" title="short title" sections="evaluation">
+  why: the venue practice no rule covers, with the observation IDs
+  text: the rule, one paragraph with a quotation; the author reads it, and the reviewer is asked whether the section follows it
+  </rule>
+
+steps:
+  - id: duplicates
+    title: Duplicates across articles
+    records: [merge]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      Where observations from more than one article report the same situation and the same choice,
+      they become one venue observation. For each such group, write a merge record: the IDs, what they
+      share, and one wording that covers all of them, with quotations from more than one article. An
+      article whose observations say nothing about the situation is neither support nor
+      contradiction. If there are no duplicates, reply `none`.
+
+      {{examples}}
+
+      {{record_forms}}
+
+  - id: contradictions
+    title: Contradictions between articles
+    records: [contradiction]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      Where observations report the same situation with different choices in different articles,
+      look for anything about the articles that separates the two groups: what kind of study each is,
+      whether it poses research questions or lists contributions, whether it walks through a
+      framework, how long it is, or anything else the observations show. Any difference you find is
+      the situation; write a contradiction record whose text names it. Write that the venue does it
+      both ways only when you can name no difference, and then quote both. If there are no
+      contradictions, reply `none`.
+
+      {{examples}}
+
+      {{record_forms}}
+
+  - id: departures
+    title: Departures in one article
+    records: [merge, departure]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      Where an observation holds in every article but one, and that article's observations either
+      report something different or say nothing, it becomes a venue observation (a merge record, if you
+      have not already written one) and the article gets a departure record. Where the article's
+      observations say nothing, read that article's section file, named in the opening, and say what
+      its text does; set checked="yes". If you do not read it, set checked="no" and say only that
+      nothing is reported. If there are no departures, reply `none`.
+
+      {{examples}}
+
+      {{record_forms}}
+
+  - id: select
+    title: What a writer needs before drafting
+    records: [keep]
+    min_items: 1
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      The writer reads this profile before drafting and cannot hold all of it. Choose the observations
+      that make a difference. An observation makes a difference when a writer who did not know it would
+      produce something the venue's readers would notice as foreign, or when the writing rules the author
+      already follows would push them toward something the venue does not do. It makes no difference when
+      either way is venue practice, or when no writer would do otherwise.
+
+      Write a keep record for each observation to keep: for a merged or contradiction wording, its IDs
+      as you wrote them; for a single observation, its ID. Everything else stays in the profile as
+      reference. Observations that say the venue does it both ways are reference already; do not keep
+      them.
+
+      {{examples}}
+
+      {{record_forms}}
+
+  - id: rules
+    title: The venue against the writing rules
+    records: [covered, rule]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    final: true
+    ask: |
+      Below are the writing rules the author already follows, each with its ID. Compare the observations
+      you kept in the previous step against them.
+
+      Where a rule says the same thing as an observation at the same specificity, write a covered
+      record: the observation is dropped from the profile and nothing is lost, because the author has
+      the rule. Where the observation is narrower than the rule, or adds a condition, it is not
+      covered; it stays, and if it narrows where the rule applies, write a rule record with
+      change="scope". Where the venue does something a rule forbids, write a rule record with
+      change="exception" carrying the clause the rule must allow, or change="off" where the venue's
+      practice is the opposite of the rule throughout. Where the venue does something no rule covers
+      and the author would need to be told, write a rule record with change="new". If nothing
+      applies, reply `none`.
+
+      {{examples}}
+
+      {{rules}}
+
+      {{record_forms}}

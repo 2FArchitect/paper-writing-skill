@@ -1,0 +1,72 @@
+# Steps for the samples-section agent (agents/samples-section.md), asked one at a time by scripts/samples.py.
+#
+# Each step: `id` (the saved reply's file name), `title` (the log heading), `ask` (the question),
+# and what the script checks before moving on:
+#   min_items        at least this many `### ` items; fewer, and `confirm` is sent once
+#   check_quotes     every "quotation" in the reply must appear word for word in the section text
+#   no_section_refs  no "Section 5", "5.2" or similar outside quotations
+#   no_counts        no digits outside quotations (Table 1 / Figure 2 references are allowed)
+#   require_kind     the reply's first line is `kind: <one of the section kinds>`
+#   final            the reply is the agent's product; the script saves it as the observations file
+# `{{examples}}` in an `ask` is replaced by the part of section-examples.md under `## <step id>`.
+
+confirm: >
+  Are you sure there are no more? Read the section once more. If there are more, send the complete
+  list again, including the items you already sent; if there are none, send the same list again.
+
+steps:
+  - id: places
+    title: Places where the writer could have done something else
+    min_items: 5
+    ask: |
+      This is the first of three steps. Here you only list; the next step examines each place, and the
+      last writes the observations.
+
+      List the places in this section where the writer could have done something else: how the
+      section opens and closes and the order between; labels on paragraphs; the form of headings;
+      where numbers sit and how precisely; how a table or figure is introduced and what the prose
+      adds; how far claims are hedged; what the citations do; how a new term enters; where a caveat
+      or limitation sits; what happens to a weak or missing result; what the section spends its room
+      on. One item per place: what the choice is, and where in the section it comes up. Do not yet say
+      what the authors chose.
+
+      {{examples}}
+
+  - id: spots
+    title: Every spot where each choice could have applied, and the situation
+    min_items: 5
+    check_quotes: true
+    ask: |
+      Second step. For each place you listed, read the section again and find every spot where that
+      choice could have applied: made the same way, made differently, or not made at all. What
+      separates the spots where it was made from those where it was not is the situation. For each
+      differing pair, look for anything in the text that separates the two spots: what the passage is
+      doing, the kind of content, the position, the size of what is reported, or anything else. Any
+      difference you find is the situation. Write "both ways" only when you can name no difference,
+      and then quote both. Where the situation arises in a single spot, say that it is the only one.
+
+      One item per place. In each: the spots, with a few quoted words to locate each one, and the
+      situation you found. A claim that something holds everywhere, or nowhere, must be true at every
+      spot where the choice arises. Where a spot fails it, name the exception or narrow the situation.
+
+      {{examples}}
+
+  - id: observations
+    title: Observations
+    min_items: 3
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    require_kind: true
+    final: true
+    ask: |
+      Last step. Write the observations. Each is one plain statement of the situation and the choice, with
+      a short quotation in double quotes that shows it, written like the good examples below. A claim that something holds
+      everywhere, or nowhere, must be true at every spot where the choice arises. Where a spot fails
+      it, name the exception or narrow the situation.
+
+      {{examples}}
+
+      First line of your reply: `kind: ` followed by one of intro, background, related-work, design,
+      evaluation, discussion, conclusion, abstract, other, judged by what the section does rather
+      than by its title. Then the observations, one per item.
