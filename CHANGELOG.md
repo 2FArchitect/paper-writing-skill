@@ -2,6 +2,24 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-11-29 — The skill is a Claude Code plugin
+
+- `.claude-plugin/plugin.json` and `marketplace.json`: the repo is a plugin and its own marketplace.
+  The plugin supplies the skill, the agents (`paper-writing:<name>`; `--agent <name>` still finds
+  them) and the hooks.
+- `hooks/hooks.json`: the paper_guard and bash-guard hooks `setup` used to write into
+  `~/.claude/settings.json`, same commands. SKILL.md's frontmatter hooks name `${CLAUDE_PLUGIN_ROOT}`
+  instead of paths `setup` filled in.
+- Include lines are expanded when the skill loads, not at install: `scripts/expanded_view.py`
+  (run by `mode_files.sh`) writes an expanded copy into the plugin's data folder, replaced whole
+  when a source file changes; `mode_files.sh` lists the mode files from it and says where it is. SKILL.md's
+  `@review_process.md` line became a `!` line. `expand_includes.py` parses each rule file once per
+  run, with libyaml when available (the whole tree: 0.7 s, down from several seconds).
+- `mode_files.sh` creates a default `.paper-writing/bash-guard.json` (`paper/`, `paper-data/`)
+  in a project that has none.
+- `setup` is gone: install with `claude plugin install paper-writing --marketplace <clone>`. The
+  `[paper-writing]` auto-mode `soft_deny` rule it wrote is dropped; bash-guard covers those writes.
+
 ## [Unreleased] — 2026-11-17 — Reviewers report problems; the author decides the fix
 
 - `gate_semantic.md` (header) and `red_team_protocol.md`: a reviewer's finding gives the line and

@@ -2,16 +2,19 @@
 name: paper-writing
 description: "Research paper writing assistant that enforces the SNL lab's editorial principles and voice profile (customizable) and a staged writing workflow. MANDATORY TRIGGERS: Use this skill whenever the user mentions writing a paper, drafting a section, revising a section, editing a paper, reviewing a draft, rewriting an introduction, writing an evaluation, polishing prose, compressing text, or any task involving .tex files, Overleaf, conference submissions, or paper deadlines. Also trigger when the user names their paper in a writing context. This skill should activate for ANY research writing task — sections, abstracts, rebuttals, camera-ready edits, cover letters, or response to reviewers."
 arguments: [mode, step]
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/mode_files.sh *)
+allowed-tools:
+  - Bash(${CLAUDE_SKILL_DIR}/scripts/mode_files.sh *)
+  - Bash(${CLAUDE_SKILL_DIR}/scripts/expand_includes.py *)
+  - Read(/${CLAUDE_PLUGIN_DATA}/expanded/**)
 hooks:
   PreToolUse:
     - matcher: "*"
       hooks:
         - type: command
-          command: test -f "__PAPER_GUARD__" && python3 "__PAPER_GUARD__" mark || true
+          command: test -f "${CLAUDE_PLUGIN_ROOT}/hooks/paper_guard.py" && python3 "${CLAUDE_PLUGIN_ROOT}/hooks/paper_guard.py" mark || true
           once: true
         - type: command
-          command: test -f "__BASH_GUARD_INSTALL__" && python3 "__BASH_GUARD_INSTALL__" --quiet || true
+          command: test -f "${CLAUDE_PLUGIN_ROOT}/hooks/bash-guard/install.py" && python3 "${CLAUDE_PLUGIN_ROOT}/hooks/bash-guard/install.py" --quiet || true
           once: true
 ---
 
@@ -63,7 +66,7 @@ The three skills create a closed loop: the literature survey reveals the gap and
 
 Run as `/paper-writing <mode> [step]`. If the user gave no mode ask them, or select it yourself if it's obvious from their request or from the project status, then invoke this skill again with that mode (and step). For `draft` and `rewrite`, the step is the section's name as the paper uses it, for example `/paper-writing draft results`. `draft intro` is Draft 0, written before the evaluation exists; `rewrite intro` is the final introduction, written after the evaluation is complete.
 
-!`${CLAUDE_SKILL_DIR}/scripts/mode_files.sh "${CLAUDE_PROJECT_DIR}" $mode $step`
+!`${CLAUDE_SKILL_DIR}/scripts/mode_files.sh "${CLAUDE_PLUGIN_DATA}" "${CLAUDE_PROJECT_DIR}" $mode $step`
 
 If a mode file's text is no longer in context (for example after compaction), read it again.
 
@@ -143,4 +146,4 @@ The answer to each request is in its own file in this skill's `faq/` folder. Rea
 
 ---
 
-@review_process.md
+!`${CLAUDE_SKILL_DIR}/scripts/expand_includes.py --var CLAUDE_SKILL_DIR="${CLAUDE_SKILL_DIR}" --var CLAUDE_PROJECT_DIR="${CLAUDE_PROJECT_DIR}" "${CLAUDE_SKILL_DIR}/review_process.md"`

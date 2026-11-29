@@ -48,7 +48,7 @@ file of the rule it checks, under the actor that performs it, and the absorbed I
 
 ## Including a rule in a Markdown file
 
-`scripts/expand_includes.py` (run by `setup`) renders a rule where a Markdown file has one of these lines:
+`scripts/expand_includes.py` (run when the skill loads, by `scripts/expanded_view.py`) renders a rule where a Markdown file has one of these lines:
 
 ```
 @../rules/M5-banned-adjectives.yml             the author's block
@@ -61,7 +61,7 @@ A rule with no block for the requested actor renders nothing. The compiler adds 
 wants one writes it on the line above the include. Render order inside a block: text,
 `- [ ] question` lines, why, exceptions, examples (`- ✗ bad → ✓ good` pairs when the lists are the same length, otherwise two lines).
 The Markdown twins of converted rules were deleted on 2026-11-26; `source` lines that name them point at
-git history. `scripts/check_rules.py` validates every file (run it before `setup`).
+git history. `scripts/check_rules.py` validates every file (run it after editing a rule).
 
 ## How the fields are used
 

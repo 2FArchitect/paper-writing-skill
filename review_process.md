@@ -1,8 +1,8 @@
 ## How the author runs a section review
 
 This is the independent review stage of the paper-writing skill (`red_team_protocol.md`) as the
-review script runs it. Two reviewer agents, `~/.claude/agents/reviewer-facts.md` and
-`~/.claude/agents/reviewer-writing.md`, are asked the skill's and the project's rules one question at
+review script runs it. Two reviewer agents, `${CLAUDE_SKILL_DIR}/agents/reviewer-facts.md` and
+`${CLAUDE_SKILL_DIR}/agents/reviewer-writing.md`, are asked the skill's and the project's rules one question at
 a time by `${CLAUDE_SKILL_DIR}/scripts/review.py` (see "Question IDs"). The agent files say what a reviewer checks, how
 it treats your replies, and what the severities mean; this file says what you, the author, do. The
 skill's files are in `${CLAUDE_SKILL_DIR}/`, which `review.py` reads.

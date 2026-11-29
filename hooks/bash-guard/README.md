@@ -6,7 +6,9 @@ a determined attempt to get around it.
 
 ## Turning it on for a project
 
-Create `<project>/.paper-writing/bash-guard.json`. Paths are relative to that file's folder:
+Create `<project>/.paper-writing/bash-guard.json`. Paths are relative to that file's folder. When
+`/paper-writing` starts in a project without one, it creates one that protects `paper/` and
+`paper-data/` (`{"protected": ["../paper", "../paper-data"]}`); edit it to suit the project:
 
 ```json
 {
@@ -20,7 +22,7 @@ Create `<project>/.paper-writing/bash-guard.json`. Paths are relative to that fi
 
 ## What it does
 
-1. **Bash hook** (`pretooluse.py`, registered by `setup`). The command is parsed by `shfmt`
+1. **Bash hook** (`pretooluse.py`, registered by the plugin's `hooks/hooks.json`). The command is parsed by `shfmt`
    (mvdan/sh, `bin/`). Each simple command that names a protected path (after resolving it against
    the current folder, `cd` included, with variables set earlier in the same command filled in) may
    run only if its program is on the read-only list in `allowlist.json` and no argument matches one

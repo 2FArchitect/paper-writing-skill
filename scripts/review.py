@@ -19,7 +19,7 @@ The paper's own additions live in <project>/.paper-writing/:
   agents/<actor>.md  the project's additions to the reviewer's instructions (e.g. agents/facts.md for
                      reviewer-facts), sent as part of the opening message.
 
-The reviewers are Claude Code agents (the skill's agents/, installed into ~/.claude/agents/ by setup).
+The reviewers are Claude Code agents (the skill's agents/, which the plugin supplies).
 
 TODO: the greps were written for LaTeX; on the Markdown review copy some
 over-match (M1's `---` matches table separator rows). Modify the expressions to read Markdown.
@@ -36,7 +36,7 @@ import tempfile
 import time
 from pathlib import Path
 
-import yaml  # PyYAML; setup installs it
+import yaml  # PyYAML
 
 SKILL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SKILL / "scripts"))
@@ -163,7 +163,7 @@ def section_heading(review_copy, n):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--agent", required=True, help="reviewer-facts or reviewer-writing (installed in ~/.claude/agents/ by setup)")
+    ap.add_argument("--agent", required=True, help="reviewer-facts or reviewer-writing (the plugin's agents/)")
     ap.add_argument("--project", default=".", help="the paper's folder (default: the current folder)")
     ap.add_argument("--section", help="section number, e.g. 4; or 'all' for the whole article (closure pass)")
     ap.add_argument("--kind", help="the section's kind, as rules name it in `applies.sections` (e.g. intro, "

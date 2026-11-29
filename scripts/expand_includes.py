@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Expand @path include lines in a Markdown file and print the result.
 
-Usage: expand_includes.py FILE
+Usage: expand_includes.py [--var NAME=VALUE ...] FILE
 
 An include is a line that holds nothing but @path (leading/trailing whitespace allowed). The
 line is replaced by the full text of the file it names. The rules follow Claude Code's CLAUDE.md
@@ -29,6 +29,7 @@ A rule with no block for the requested actor renders nothing. The line
 renders a bash block holding every text grep (entries without a `target`) of every rule file in
 rules/, one group per rule, with the rule's action and hint as a comment.
 """
+import functools
 import glob
 import os
 import re
@@ -40,9 +41,15 @@ META = {"id", "title", "severity", "applies", "merged", "source", "exceptions", 
 
 
 def load_rule(path):
-    import yaml  # PyYAML; setup installs it
+    return _load_rule(os.path.realpath(path))
+
+
+@functools.lru_cache(maxsize=None)  # one parse per rule file per run: most rules are included many times
+def _load_rule(path):
+    import yaml  # PyYAML
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)  # libyaml's parser when PyYAML was built with it
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=loader)
 
 
 def actors_of(rule):
@@ -166,6 +173,15 @@ def expand(path, stack=()):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    # --var NAME=VALUE replaces ${NAME} in the output: SKILL.md's `!` line passes the values Claude
+    # Code substitutes in a skill's own text, which it does not substitute in a command's output.
+    args, subs = sys.argv[1:], []
+    while len(args) > 2 and args[0] == "--var" and "=" in args[1]:
+        subs.append(args[1].split("=", 1))
+        args = args[2:]
+    if len(args) != 1:
         sys.exit(__doc__)
-    sys.stdout.write(expand(sys.argv[1]))
+    text = expand(args[0])
+    for name, value in subs:
+        text = text.replace("${" + name + "}", value)
+    sys.stdout.write(text)

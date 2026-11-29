@@ -9,10 +9,12 @@ A Claude Code **skill** (invoked via `/paper-writing`) that encodes the writing 
 ## Installation
 
 ```bash
-./setup
+claude plugin install paper-writing --marketplace /path/to/this/repo
 ```
 
-This copies skill files into `~/.claude/skills/paper-writing/`. Always edit files in this repo, then re-run `./setup` to propagate changes.
+This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML (`python3 -m pip install --user pyyaml`). Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
+
+The plugin supplies the skill (root `SKILL.md`), the agents (`agents/`) and the hooks (`hooks/hooks.json` for every session; `SKILL.md`'s frontmatter hooks once `/paper-writing` is invoked).
 
 ## Architecture
 
@@ -22,9 +24,9 @@ This copies skill files into `~/.claude/skills/paper-writing/`. Always edit file
 - The mandatory style audit gate (runs on every tex edit)
 - Section checklist and rhetorical move dispatch tables
 
-**rules/** holds one YAML file per rule (`rules/SCHEMA.md`): the rule's text per actor (`author`, `writing`, `facts`, …), why, examples, exceptions and greps. `scripts/expand_includes.py` renders them into the mode files and the `author_profile/` parents at install time; `scripts/check_rules.py` validates them. Edit the YAML, not the rendered files.
+**rules/** holds one YAML file per rule (`rules/SCHEMA.md`): the rule's text per actor (`author`, `writing`, `facts`, …), why, examples, exceptions and greps. `scripts/expand_includes.py` renders them into the mode files and the `author_profile/` parents when the skill loads (`scripts/expanded_view.py`, run by `scripts/mode_files.sh`, writes the expanded copy Claude reads into the plugin's data folder); `scripts/check_rules.py` validates them. Edit the YAML, not the rendered files.
 
-**agents/** holds the two reviewer agents and **scripts/review.py** (with `scripts/agent-interview.py`) runs them, one rule per question; `review_process.md` (included in SKILL.md) is how the author runs a review. setup installs the agents into `~/.claude/agents/`; `review.py` sends a paper's `.paper-writing/agents/<actor>.md` in the reviewer's opening message when it exists, and runs the writing reviewer's greps itself.
+**agents/** holds the two reviewer agents and **scripts/review.py** (with `scripts/agent-interview.py`) runs them, one rule per question; `review_process.md` (printed into SKILL.md by its last `!` line) is how the author runs a review. The plugin supplies the agents (`paper-writing:<name>`; `--agent <name>` finds them); `review.py` sends a paper's `.paper-writing/agents/<actor>.md` in the reviewer's opening message when it exists, and runs the writing reviewer's greps itself.
 
 **author_profile/** contains the editorial rules (source of truth for all style enforcement). The
 style layer is organized into three files by mechanism — one mechanical gate, one semantic gate,
@@ -63,7 +65,6 @@ This repository is public. Every example must be synthetic. A group's real cases
 
 - **Introduction-twice** is the most impactful principle. The introduction is written twice: Draft 0 (framing scaffold) before the evaluation, then the final introduction rewritten from scratch after the evaluation. Section drafts follow: Draft 0 Introduction → Evaluation → Design → Background → Related Work → Final Introduction → Abstract.
 - **`project_context.md`** is generated per-paper in the user's working directory (not in this repo). It should be gitignored.
-- The `setup` script copies a specific subset of files (SKILL.md, brainstorming_guide.md, story_mode.md, figure_synthesis_guide.md, red_team_protocol.md, loop_mode.md, author_profile/, writing_checklists/, section_rhetorical_moves/, figure_templates/, examples/) — it intentionally excludes README.md and setup itself.
-- Voice rules ship as defaults from the SNL lab. Students customize by editing `author_profile/` files after installation.
+- Voice rules ship as defaults from the SNL lab. Students customize by editing `author_profile/` files in their clone (or fork).
 - **Signposting through claims**: section preambles are encouraged when they state the section's conclusion, but banned when content-free ("In this section, we describe...").
 - **Topic-sentence-first drafting**: before writing full prose for any section, write all topic sentences and verify they form a coherent argument. This intermediate scaffolding step sits between Architecture (section outline) and full drafting.

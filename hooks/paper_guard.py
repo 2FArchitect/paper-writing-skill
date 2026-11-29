@@ -4,10 +4,10 @@
 One script, one subcommand per hook event. Claude Code passes the event as JSON on stdin.
 
   mark     skill frontmatter, PreToolUse (once): records this session as a /paper-writing session
-  bash     settings, PreToolUse Bash: refuses shell reads (cat, head, ...) of the style-example
+  bash     hooks.json, PreToolUse Bash: refuses shell reads (cat, head, ...) of the style-example
            articles. (Shell writes to protected files are bash-guard's job: hooks/bash-guard/.)
-  edit     settings, PreToolUse Write|Edit|MultiEdit|NotebookEdit: guards .tex files in the project
-  compact  settings, PostCompact: records that the session was compacted
+  edit     hooks.json, PreToolUse Write|Edit|MultiEdit|NotebookEdit: guards .tex files in the project
+  compact  hooks.json, PostCompact: records that the session was compacted
 
 Every rule applies only in sessions where /paper-writing was invoked. Subagent tool calls carry the
 parent's session_id plus an agent_id, so they inherit the session's rules; the main agent's calls

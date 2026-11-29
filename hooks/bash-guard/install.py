@@ -11,7 +11,7 @@ checkperms.py allows Python on protected paths only for recorded interpreters.
 
 A site-packages folder the user cannot write is written with 'sudo -n' (no password prompt); if that
 fails the interpreter is reported and left unguarded. Safe to re-run: files are rewritten only when
-their content changed. Run by setup and, once per session, when /paper-writing starts (container
+their content changed. Run once per session, when /paper-writing starts (container
 rebuilds remove site-packages changes).
 """
 import argparse

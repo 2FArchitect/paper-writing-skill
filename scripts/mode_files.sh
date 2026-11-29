@@ -2,16 +2,20 @@
 # Print the files a /paper-writing session must read, in order.
 #
 # Usage (from SKILL.md, run by Claude Code while the skill loads):
-#   mode_files.sh <project dir> [mode] [step words...]
+#   mode_files.sh <data dir> <project dir> [mode] [step words...]
 #
-# Only files that exist are listed: the skill's files (modes/ in this script's skill folder) and the
-# paper's own additions (<project dir>/.paper-writing/). For draft and rewrite the step is a section
-# name; a common other name (results, method, ...) also finds the file for that kind of section.
+# <data dir> is the plugin's data folder (${CLAUDE_PLUGIN_DATA}; may be empty, see expanded_view.py).
+# The skill's files are read from a copy with their include lines expanded (scripts/expanded_view.py
+# builds it and prints its path); this script says so before the list.
+# Only files that exist are listed: the skill's files (modes/ in that copy) and the paper's own
+# additions (<project dir>/.paper-writing/). For draft and rewrite the step is a section name; a
+# common other name (results, method, ...) also finds the file for that kind of section.
+# A project without .paper-writing/bash-guard.json gets a default one (DEFAULT_PROTECTED below).
 # Always exits 0: a failing command would stop the whole skill from loading.
 # Plain bash 3.2 (the macOS default): no associative arrays.
 
 SKILL="$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)"
-MODES_DIR="$SKILL/modes"
+MODES_DIR="$SKILL/modes"  # replaced by the expanded copy's modes/ in main
 MODES="story brainstorm architecture draft rewrite integrate compress submit-check critique respond figure loop"
 
 slug() { printf '%s' "$*" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//'; }
@@ -26,8 +30,31 @@ kind_of() {  # other names for the kinds of section the skill has files for
   esac
 }
 
+# bash-guard (hooks/bash-guard/) protects nothing until a project lists its protected paths. Paths
+# are relative to the .paper-writing folder; a path that does not exist protects nothing.
+DEFAULT_PROTECTED='"../paper", "../paper-data"'
+
+default_bash_guard() {  # $1: project dir
+  local config="$1/.paper-writing/bash-guard.json"
+  { [ -n "$1" ] && [ -d "$1" ] && [ ! -e "$config" ]; } || return
+  mkdir -p "$1/.paper-writing" 2>/dev/null && printf '{"protected": [%s]}\n' "$DEFAULT_PROTECTED" > "$config" || return
+  echo "Created \`$config\` with bash-guard's default protected paths, \`paper/\` and \`paper-data/\`: Bash commands may not modify files there (edit them with the Edit and Write tools). Tell the user, and that they can change the list in that file (\`hooks/bash-guard/README.md\` in this skill); an empty list protects nothing."
+  echo
+}
+
 main() {
-  if [ $# -eq 0 ]; then echo "(mode_files.sh was called without a project folder)"; return; fi
+  if [ $# -lt 2 ]; then echo "(mode_files.sh was called without a data folder and a project folder)"; return; fi
+  local data="$1"; shift
+  default_bash_guard "$1"
+  local view
+  if view="$(python3 "$SKILL/scripts/expanded_view.py" "$data" 2>&1)"; then
+    MODES_DIR="$view/modes"
+    echo "This skill's files, with their include lines expanded, are in \`$view\`. Read the skill's files (modes/, faq/, author_profile/, writing_checklists/, ...) from there; the skill's base directory holds the sources, whose \`@\` include lines are not expanded."
+    echo
+  else
+    echo "The skill's files could not be prepared: $view. Tell the user; the files listed below still hold unexpanded \`@\` include lines."
+    echo
+  fi
   local project="$1/.paper-writing"; shift
   local mode step; mode="$(slug "$1")"; shift 2>/dev/null; step="$(slug "$*")"
 

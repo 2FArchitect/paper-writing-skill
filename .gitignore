@@ -14,7 +14,7 @@ reflections/
 .vscode/
 .idea/
 
-# Python bytecode (setup imports scripts/expand_includes.py)
+# Python bytecode
 __pycache__/
 
 # bash-guard: local test files (real commands from your own projects)
