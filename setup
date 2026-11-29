@@ -49,7 +49,7 @@ python3 -c "import yaml" 2>/dev/null || {
 }
 
 echo "Installing skill files..."
-python3 - "$SCRIPT_DIR" "$SKILL_DIR" SKILL.md brainstorming_guide.md story_mode.md figure_synthesis_guide.md red_team_protocol.md loop_mode.md author_profile writing_checklists section_rhetorical_moves figure_templates hooks modes faq scripts rules <<'PYEOF'
+python3 - "$SCRIPT_DIR" "$SKILL_DIR" SKILL.md brainstorming_guide.md story_mode.md figure_synthesis_guide.md red_team_protocol.md loop_mode.md author_profile writing_checklists section_rhetorical_moves figure_templates hooks modes faq scripts rules venue <<'PYEOF'
 import os, shutil, sys
 src_root, dst_root, items = sys.argv[1], sys.argv[2], sys.argv[3:]
 sys.dont_write_bytecode = True  # keep __pycache__ out of the source repo

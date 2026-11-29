@@ -1,0 +1,146 @@
+# Steps for the samples-article agent (agents/samples-article.md), asked one at a time by scripts/samples.py.
+# Same keys as section-steps.yml, plus:
+#   records          the reply must consist of records of these kinds (merge, contradiction,
+#                    departure, article); the script parses them, checks every ID and quotation,
+#                    and assembles the final files from all steps' records
+# A step may legitimately find nothing (an article with no contradictions); `min_items: 0` and the
+# reply "none" are accepted for those.
+# `{{examples}}` in an `ask` is replaced by the contents of article-examples.md.
+
+confirm: >
+  Are you sure there are no more? Go through the section observations once more. If there are more,
+  send the complete set of records again, including the ones you already sent; if there are none,
+  send the same records again.
+
+record_forms: |
+  Record forms (write `why:` and `text:` each on its own line; `text` may run on for several lines):
+
+  <merge ids="S2-1, S4-2, S5-1">
+  why: what the observations share
+  text: one plain statement that replaces them, with its quotation
+  </merge>
+
+  <contradiction ids="S2-3, S4-1 | S5-2, S6-2">
+  why: what separates the two groups, or what you tried and found no separation
+  text: one plain statement naming the situation, with its quotation
+  </contradiction>
+
+  <departure section="the heading as printed" from="S2-1, S4-2, S5-1">
+  why: what this section does that explains the departure, or that no reason is visible
+  text: the departure as the section's observations will state it
+  </departure>
+
+  <article>
+  one plain statement per paragraph, with its quotation
+  </article>
+
+  <keep ids="S6-3">
+  why: what a writer who did not know this would do, and why the venue's readers would notice
+  text: the lesson, one plain sentence a writer can act on, with no quotation and nothing from this article's topic
+  </keep>
+
+steps:
+  - id: duplicates
+    title: Duplicates across sections
+    records: [merge]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      Where observations from more than one section report the same situation and the same choice,
+      and no section whose text raises that situation contradicts them, they become one article
+      observation. For each such group, write a merge record: the IDs, what they share, and one
+      wording general enough to cover all of them, with quotations from more than one section. A
+      section in which the situation never arises neither supports nor contradicts. The wording you write must be true at every spot where the choice arises, in every section it covers; check it against the article before writing it, and where a spot fails it, name the exception.
+      If there are no duplicates, reply `none`.
+
+      {{record_forms}}
+
+  - id: contradictions
+    title: Contradictions between sections
+    records: [contradiction]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      Where observations report the same situation with different choices in different sections,
+      find what separates the sections where one choice holds from the sections where the other
+      does: usually the work the section does. Introductions and conclusions frame and summarize
+      rather than report; background and method set the scene and state the procedure; results and
+      discussion report and interpret. If something separates them, write a contradiction record
+      whose text names it as the situation. If nothing does, write a contradiction record saying the
+      authors do it both ways, quoting both, and say in `why` what you tried. The wording you write must be true at every spot where the choice arises, in every section it covers; check it against the article before writing it, and where a spot fails it, name the exception.
+      If there are no contradictions, reply `none`.
+
+      {{record_forms}}
+
+  - id: departures
+    title: Departures from a pattern in one or two sections
+    records: [merge, departure]
+    min_items: 0
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    ask: |
+      Where an observation holds in every section that raises its situation except one or two, it
+      becomes an article observation (a merge record, if you have not already written one for it)
+      and each departing section gets a departure record. Find why that section departs: what it
+      does that the others do not. If no reason is visible in the text, say so in `why` rather than
+      inventing one. If there are no departures, reply `none`.
+
+      {{record_forms}}
+
+  - id: article
+    title: Observations only the whole article shows
+    records: [article]
+    min_items: 1
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    final: true
+    ask: |
+      Add observations about how the sections relate, which no single section could show: the order
+      of sections and what each owns and hands to another; how the main point and the findings are
+      restated as they move from abstract to results to conclusion, where in full, where rounded or in
+      words, where only referred to; how the introduction forecasts later sections and how they refer
+      back; which sections are large and what in the article needs that room; what holds throughout, such as
+      voice, tense by kind of statement, hedging, citation placement and heading form. Skip any that
+      a record from an earlier step already states.
+
+      {{examples}}
+
+      Reply with one `<article>` record.
+
+      {{record_forms}}
+
+  - id: select
+    title: What a writer needs before drafting
+    records: [keep]
+    min_items: 1
+    check_quotes: true
+    no_section_refs: true
+    no_counts: true
+    one_sentence: true
+    ask: |
+      Last step. The writer reads a section's text and a few lines before drafting one like it, and the
+      article's lines before planning the whole; they cannot hold many. Choose the observations that
+      make a difference: three to five for each section, where the section offers that many, and for
+      the article as many as make a difference. One makes a difference when a writer who did not know
+      it would produce something the venue's readers would notice as foreign. It makes none when
+      either way is this article's practice, or when no writer would do otherwise.
+
+      For each observation you keep, write the lesson: one plain sentence a writer can act on, with no
+      quotation and nothing from this article's topic. A lesson that says every or never must be true at
+      every spot in the article where the choice arises; where it is not, narrow it. Refer to the observation by its ID: a section
+      observation's ID, or the label of one of your own records below. The observation stays on record
+      as the lesson's evidence; only the lesson reaches the writer.
+
+      {{examples}}
+
+      Your records so far:
+
+      {{records_so_far}}
+
+      {{record_forms}}

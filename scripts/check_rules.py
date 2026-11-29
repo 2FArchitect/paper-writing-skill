@@ -32,7 +32,12 @@ for path in sorted(glob.glob(os.path.join(root, "*.yml"))):
         errors.append(f"{name}: no source")
     actors = {k: v for k, v in rule.items() if k not in META}
     if not actors:
-        errors.append(f"{name}: no actor block")
+        # A project or venue file with no actor block switches the skill's rule off (rules/SCHEMA.md); in the
+        # skill's own rules/ folder a rule with no actor is a mistake.
+        if os.path.basename(os.path.abspath(root)) == "rules" and os.path.basename(os.path.dirname(os.path.abspath(root))) != ".paper-writing":
+            errors.append(f"{name}: no actor block")
+        else:
+            warnings.append(f"{name}: no actor block (switches rule {rid} off)")
     for a, block in actors.items():
         if not isinstance(block, dict):
             errors.append(f"{name}: actor {a} is not a mapping"); continue
