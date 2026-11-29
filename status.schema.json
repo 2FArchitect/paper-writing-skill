@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper-writing/status.schema.json",
+  "title": "paper-writing project status (.paper-writing/status.json)",
+  "description": "What has been done on one paper, as a tree of units of work. Every unit, from a whole stage down to one checklist pass, has the same shape: a status, the work sessions spent on it, the reviews it received, and child units. Facts only (timestamps, paths, counts, hashes); no prose. Written only by status.py (see STATUS.md). Anything derivable from the paper's files is not stored.",
+  "type": "object",
+  "required": ["schema", "layout", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Record-shape version. Changes to the process (new steps, renamed stages) change STATUS.md's conventions, not this number."
+    },
+    "updated": { "$ref": "#/$defs/timestamp", "description": "Time of the last write by status.py." },
+    "layout": {
+      "type": "object",
+      "description": "Where things are. Every path in this file is relative to the project root, the folder that holds .paper-writing/. Only paper and sections are required; the rest describe this workspace so scripts need no guessing.",
+      "required": ["paper", "sections"],
+      "additionalProperties": false,
+      "properties": {
+        "paper": { "$ref": "#/$defs/path", "description": "Folder holding the paper's LaTeX source (often paper/)." },
+        "sections": { "type": "string", "description": "Glob for the section source files, e.g. paper/sections/*.tex." },
+        "main": { "$ref": "#/$defs/path", "description": "The root .tex file." },
+        "data": { "$ref": "#/$defs/path", "description": "Folder holding the paper's data and analysis scripts, if any." },
+        "sources": { "$ref": "#/$defs/path", "description": "Folder holding saved sources (PDFs, copies of cited pages), if any." },
+        "build": { "$ref": "#/$defs/path", "description": "Folder the build writes into." },
+        "build_script": { "$ref": "#/$defs/path", "description": "Script or make target that builds the PDF and the review copy." },
+        "pdf": { "$ref": "#/$defs/path", "description": "The compiled PDF." },
+        "review_copy": { "$ref": "#/$defs/path", "description": "The Markdown copy of the paper that reviewers read (review.py's --review-copy)." },
+        "project_context": { "$ref": "#/$defs/path", "description": "The project context file (default project_context.md)." },
+        "notes": { "$ref": "#/$defs/path", "description": "Folder for session logs and reports; review.py writes under it." }
+      }
+    },
+    "units": {
+      "type": "object",
+      "description": "The work tree. Keys are unit ids; STATUS.md lists the conventional top-level ids (context, architecture, sections, figures, integration, compression, closure, submit_check, respond).",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/unit" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "description": "Unit ids are short lowercase tokens so that a unit can be addressed as a path, e.g. sections/evaluation/draft."
+    },
+    "path": { "type": "string", "minLength": 1, "pattern": "^[^\\n]+$" },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 with timezone, taken from the clock by status.py; never supplied by the caller."
+    },
+    "actor": {
+      "type": "string",
+      "pattern": "^(human|agent|script:[A-Za-z0-9_.-]+)$",
+      "description": "Who caused the write: a person running status.py, an agent running it, or a script (script:review.py) calling it."
+    },
+    "unit": {
+      "type": "object",
+      "description": "One unit of work at any level: a stage, a section, a drafting pass, a checklist, a figure step. A unit with child steps and no status of its own takes its status from its children (STATUS.md §5).",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["not_started", "in_progress", "done", "superseded", "skipped"],
+          "description": "not_started: no session yet. in_progress: a session is open. done: the last session finished with evidence. superseded: was done, then invalidated by later work (a structural rewrite). skipped: deliberately not performed for this paper (an alternative path not taken, or a stage not needed)."
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$",
+          "description": "A token the router understands. For sections: intro, evaluation, design, background, related_work, abstract, conclusion, other. For figures: data, nondata. Absent elsewhere."
+        },
+        "file": {
+          "$ref": "#/$defs/path",
+          "description": "The unit's primary artifact: a section's .tex file, a figure's spec or rendered file, a stage's report. Its existence and content are derived facts, never stored."
+        },
+        "sessions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/session" },
+          "description": "Every work session spent on this unit, in time order. The last one is current."
+        },
+        "reviews": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/review" },
+          "description": "Independent reviews of this unit, in time order. Written by review.py only. Present on sections and on the closure unit."
+        },
+        "steps": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/unit" },
+          "description": "Child units. Ids are free so the process can add or rename steps without a schema change; STATUS.md §4 lists the conventional ids per parent."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "in_progress" } }, "required": ["status"] },
+          "then": { "required": ["sessions"], "properties": { "sessions": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["done", "superseded"] } }, "required": ["status"] },
+          "then": {
+            "required": ["sessions"],
+            "properties": { "sessions": { "minItems": 1, "items": {}, "contains": { "required": ["finished"] } } }
+          }
+        }
+      ]
+    },
+    "session": {
+      "type": "object",
+      "description": "One stretch of work on a unit, opened by status.py start and closed by status.py finish (or skip/supersede, which also close an open session).",
+      "required": ["started", "by"],
+      "additionalProperties": false,
+      "properties": {
+        "started": { "$ref": "#/$defs/timestamp" },
+        "finished": { "$ref": "#/$defs/timestamp", "description": "Absent while the session is open." },
+        "by": { "$ref": "#/$defs/actor" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/path" },
+          "uniqueItems": true,
+          "description": "Files that show the work: a session log, a report, the artifact itself. status.py refuses a path that does not exist or is empty and does nothing else with it. Required (at least one) to finish a unit that has no file of its own."
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "description": "One completed independent review. Counts are parsed by review.py from the reviewer's report; the drafting agent never supplies them. source_sha256 is computed by status.py at record time over the unit's file (a section) or over all section files concatenated in file order (closure), so a later edit is detectable.",
+      "required": ["at", "by", "agent", "report", "source_sha256", "critical", "major"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "$ref": "#/$defs/timestamp" },
+        "by": { "$ref": "#/$defs/actor" },
+        "agent": { "type": "string", "minLength": 1, "description": "Reviewer agent name, e.g. reviewer-writing, reviewer-facts." },
+        "report": { "$ref": "#/$defs/path" },
+        "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "critical": { "type": "integer", "minimum": 0 },
+        "major": { "type": "integer", "minimum": 0 },
+        "minor": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
