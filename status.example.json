@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "updated": "2026-11-27T15:42:10Z",
+  "layout": {
+    "paper": "paper",
+    "sections": "paper/sections/*.tex",
+    "main": "paper/main.tex",
+    "data": "paper-data",
+    "sources": "sources",
+    "build": "build",
+    "build_script": "paper/build.sh",
+    "pdf": "build/main.pdf",
+    "review_copy": "build/markdown/main.md",
+    "project_context": "project_context.md",
+    "notes": "notes"
+  },
+  "units": {
+    "context": {
+      "file": "project_context.md",
+      "steps": {
+        "story": { "status": "skipped", "sessions": [ { "started": "2026-11-10T09:02:44Z", "finished": "2026-11-10T09:02:44Z", "by": "human" } ] },
+        "brainstorm": {
+          "status": "done",
+          "sessions": [
+            { "started": "2026-11-10T09:02:44Z", "finished": "2026-11-10T11:40:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-10.md"] },
+            { "started": "2026-11-11T14:00:00Z", "finished": "2026-11-11T18:30:12Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-11.md", "project_context.md"] }
+          ],
+          "steps": {
+            "p1": { "status": "done", "sessions": [ { "started": "2026-11-10T09:02:44Z", "finished": "2026-11-10T10:15:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-10.md"] } ] },
+            "p2": { "status": "done", "sessions": [ { "started": "2026-11-10T10:15:00Z", "finished": "2026-11-10T11:40:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-10.md"] } ] },
+            "p3": { "status": "done", "sessions": [ { "started": "2026-11-11T14:00:00Z", "finished": "2026-11-11T14:05:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-11.md"] } ] },
+            "p4": { "status": "done", "sessions": [ { "started": "2026-11-11T14:05:00Z", "finished": "2026-11-11T15:10:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-11.md"] } ] },
+            "p5": { "status": "done", "sessions": [ { "started": "2026-11-11T15:10:00Z", "finished": "2026-11-11T16:30:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-11.md"] } ] },
+            "p6": { "status": "done", "sessions": [ { "started": "2026-11-11T16:30:00Z", "finished": "2026-11-11T17:45:00Z", "by": "agent", "evidence": ["notes/brainstorm-2026-11-11.md"] } ] },
+            "gitignored": { "status": "done", "sessions": [ { "started": "2026-11-11T18:30:12Z", "finished": "2026-11-11T18:30:12Z", "by": "script:status.py", "evidence": [".gitignore"] } ] }
+          }
+        }
+      }
+    },
+    "architecture": {
+      "status": "done",
+      "file": "notes/architecture-2026-11-12.md",
+      "sessions": [ { "started": "2026-11-12T14:00:00Z", "finished": "2026-11-12T16:20:01Z", "by": "agent", "evidence": ["notes/architecture-2026-11-12.md"] } ],
+      "steps": {
+        "section_table": { "status": "done", "sessions": [ { "started": "2026-11-12T14:00:00Z", "finished": "2026-11-12T15:30:00Z", "by": "agent", "evidence": ["notes/architecture-2026-11-12.md"] } ] },
+        "figure_plan": { "status": "done", "sessions": [ { "started": "2026-11-12T15:30:00Z", "finished": "2026-11-12T16:20:01Z", "by": "agent", "evidence": ["notes/architecture-2026-11-12.md"] } ] }
+      }
+    },
+    "sections": {
+      "steps": {
+        "abstract": { "type": "abstract", "file": "paper/sections/00-abstract.tex" },
+        "intro": {
+          "type": "intro",
+          "file": "paper/sections/01-introduction.tex",
+          "steps": {
+            "draft0": { "status": "done", "sessions": [ { "started": "2026-11-12T10:00:00Z", "finished": "2026-11-12T12:10:33Z", "by": "agent", "evidence": ["notes/draft0-intro-2026-11-12.md"] } ] },
+            "rewrite": { "status": "not_started" }
+          },
+          "reviews": []
+        },
+        "background": { "type": "background", "file": "paper/sections/02-background.tex" },
+        "design": {
+          "type": "design",
+          "file": "paper/sections/03-design.tex",
+          "steps": {
+            "scaffold": { "status": "done", "sessions": [ { "started": "2026-11-25T13:00:00Z", "finished": "2026-11-25T14:20:00Z", "by": "agent", "evidence": ["notes/draft-design-2026-11-25.md"] } ] },
+            "draft": { "status": "in_progress", "sessions": [ { "started": "2026-11-25T14:20:00Z", "by": "agent" } ] }
+          }
+        },
+        "evaluation": {
+          "type": "evaluation",
+          "file": "paper/sections/04-evaluation.tex",
+          "steps": {
+            "scaffold": { "status": "done", "sessions": [ { "started": "2026-11-13T09:00:00Z", "finished": "2026-11-13T11:30:00Z", "by": "agent", "evidence": ["notes/draft-evaluation-2026-11-13.md"] } ] },
+            "draft": {
+              "status": "done",
+              "sessions": [
+                { "started": "2026-11-13T11:30:00Z", "finished": "2026-11-13T18:00:00Z", "by": "agent", "evidence": ["notes/draft-evaluation-2026-11-13.md"] },
+                { "started": "2026-11-18T09:00:00Z", "finished": "2026-11-18T17:22:05Z", "by": "agent", "evidence": ["notes/draft-evaluation-2026-11-18.md"] }
+              ]
+            },
+            "checklist": { "status": "done", "sessions": [ { "started": "2026-11-18T17:22:05Z", "finished": "2026-11-18T17:40:00Z", "by": "agent", "evidence": ["notes/checklist-evaluation-2026-11-18.md"] } ] },
+            "citations": { "status": "done", "sessions": [ { "started": "2026-11-18T17:40:00Z", "finished": "2026-11-18T17:50:00Z", "by": "agent", "evidence": ["notes/checklist-evaluation-2026-11-18.md"] } ] }
+          },
+          "reviews": [
+            { "at": "2026-11-19T10:05:41Z", "by": "script:review.py", "agent": "reviewer-writing", "report": "notes/review-reports/s4-reviewer-writing-2026-11-19-1005.md", "source_sha256": "9f2c1d6a4b8e7f3051c2d9e8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8", "critical": 0, "major": 2, "minor": 5 },
+            { "at": "2026-11-19T11:12:09Z", "by": "script:review.py", "agent": "reviewer-facts", "report": "notes/review-reports/s4-reviewer-facts-2026-11-19-1112.md", "source_sha256": "9f2c1d6a4b8e7f3051c2d9e8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8", "critical": 1, "major": 0, "minor": 1 }
+          ]
+        },
+        "related_work": { "type": "related_work", "file": "paper/sections/05-related-work.tex" }
+      }
+    },
+    "figures": {
+      "steps": {
+        "arch": {
+          "type": "nondata",
+          "file": "paper/figures/fig_arch.pdf",
+          "steps": {
+            "spec": { "status": "done", "file": "paper/figures/figure_spec_arch.md", "sessions": [ { "started": "2026-11-12T15:30:00Z", "finished": "2026-11-12T16:00:00Z", "by": "agent", "evidence": ["paper/figures/figure_spec_arch.md"] } ] },
+            "generate": { "status": "done", "file": "paper/figures/fig_arch.tex", "sessions": [ { "started": "2026-11-24T09:00:00Z", "finished": "2026-11-24T09:45:00Z", "by": "agent", "evidence": ["paper/figures/fig_arch.tex", "paper/figures/fig_arch.pdf"] } ] },
+            "critique": { "status": "not_started" }
+          }
+        },
+        "hitrate": { "type": "data", "file": "paper/figures/fig_hitrate.pdf" }
+      }
+    },
+    "integration": { "status": "not_started" },
+    "compression": { "status": "not_started" },
+    "closure": { "status": "not_started", "reviews": [] },
+    "submit_check": { "status": "not_started" }
+  }
+}
