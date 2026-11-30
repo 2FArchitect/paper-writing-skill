@@ -28,15 +28,14 @@ the start of every iteration.
    (the paper's controlling idea).
 2. Select the next unit of work: the highest-priority section not yet `CLEAN` through all three gates
    (respect any user scope).
-3. Run the three gates on that section (see `red_team_protocol.md`):
+3. Run the three gates, plus the craft check (c), on that section (see `review_process.md`):
    a. MECHANICAL — run ALL `author_profile/gate_mechanical.md` Part C greps; paste the counts.
    b. SEMANTIC — apply every S-numbered item in `author_profile/gate_semantic.md`: accessibility, coherence,
       consistency, rigor, honest positioning, figures.
    c. CRAFT — check the changed prose against `author_profile/craft_reference.md` (the register's
       positive rules).
-   d. INDEPENDENT RED-TEAM — spawn a FRESH reviewer (subagent) that did NOT write the text; it returns findings.
-      The S29 lens passes are part of this step (`red_team_protocol.md`, gate 3).
-4. FIX every finding in the section's text.
+   d. INDEPENDENT REVIEW — run the reviewers as `review_process.md` says ("Launch a pass"); they return findings.
+4. Handle every finding as `review_process.md` says ("Handle the findings").
 5. Re-run the gates on the fixed text. Zero surviving findings → mark the section `CLEAN`; else `FINDINGS(n)`.
 6. Update `notes/AUDIT_LEDGER.md` (grep counts, **rule IDs fixed** (`M#`/`S#`), findings, status).
    Rebuild the PDF if a section changed.

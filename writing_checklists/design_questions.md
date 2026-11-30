@@ -1,38 +1,21 @@
-# Self-Diagnostic: Design Section
+# Design section checklist (run after drafting)
 
 ## Source
-Derived from design rhetorical move analysis across 6 papers (see `section_rhetorical_moves/design.md`).
+Derived from design rhetorical move analysis across 6 papers (the move sequence above).
+
+Terminology questions are in S1, S8 and P2; the What → Why → So-What test and the claim-first heading question are in P3 (`rules/*.yml`, writing).
 
 ---
 
 ## Structure
-- [ ] Does the section open with the **system's core abstraction** (named, defined)?
-- [ ] Is there an **overview/architecture figure** early in the section?
-- [ ] Does each subsection correspond to a **component in the overview figure**?
-- [ ] Are subsection headings **claim-first** (e.g., "Partial failure as a first-order requirement") rather than **descriptive** (e.g., "Retry State Machine")?
+@../rules/CD1-structure.yml#reviewers
 
 ## Design Justification
-- [ ] For every major design choice, is there a **"why" argument**?
-- [ ] Does the section explain **why alternatives were rejected** (not just what was chosen)?
-- [ ] Is the justification grounded in **empirical observation** or **requirement analysis**, not just intuition?
+@../rules/CD2-design-justification.yml#reviewers
 
 ## Abstraction vs. Implementation
-- [ ] Does the section lead with **user-facing abstractions** (APIs, interfaces, programming model)?
-- [ ] Are implementation details **subordinate to** the abstraction explanation?
-- [ ] Could a reader understand the design **without reading the implementation section**?
-
-## Terminology
-- [ ] Is every technical term **defined on first use**?
-- [ ] Is the system name used **consistently** (no accidental name variants)?
-- [ ] Are there any **generic terms** that should be replaced with named mechanisms? (Principle 2)
+@../rules/CD3-abstraction-vs-implementation.yml#reviewers
 
 ## Audience Calibration
-- [ ] Is the section calibrated for the **target venue's audience**?
-- [ ] Are there **tutorial paragraphs** explaining concepts the audience already knows? (Delete them — Principle 4)
-- [ ] Does the section use **venue-appropriate conventions** (\smartparagraph for systems, method-naming for ML)?
+@../rules/CD5-audience-calibration.yml#reviewers
 
-## The What → Why → So-What Test (Principle 3)
-For each subsection, check:
-- [ ] Does the heading state WHAT the component does? (minimum)
-- [ ] Does the heading argue WHY this design choice? (better)
-- [ ] Does the heading state the SO-WHAT implication? (best)

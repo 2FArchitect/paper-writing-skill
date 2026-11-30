@@ -19,9 +19,15 @@ field (see [Customize](#customize-for-your-field)).
 
 ```bash
 git clone https://github.com/SNL-UCSB/paper-writing-skill.git
-cd paper-writing-skill
-./setup            # installs to ~/.claude/skills/paper-writing/
+claude plugin install paper-writing --marketplace "$PWD"   # the clone is the plugin's marketplace
+python3 -m pip install --user pyyaml                       # if PyYAML is not installed yet
 ```
+
+The skill installs as a Claude Code plugin with your clone as its marketplace, so Claude Code reads
+the skill from the clone: edits and `git pull`s take effect at the next session (or after
+`/reload-plugins`), with nothing to re-run. Inside Claude Code the same install is
+`/plugin marketplace add <path to the clone>` and `/plugin install paper-writing@paper-writing-skill`;
+without a clone, give the GitHub repository (`<owner>/paper-writing-skill`) instead of the path.
 
 Then, in your paper's directory: run `claude`, and type `/paper-writing`. If a `project_context.md`
 exists, Claude loads it and continues; if not, it runs a structured brainstorming session (34
@@ -62,7 +68,7 @@ by mechanism:
 re-runs the greps and applies the semantic gate with a fresh-reader lens, returning findings — not a
 yes/no. Run it iteratively via `/loop` (`loop_mode.md`), which keeps a disk-backed ledger and stops
 itself when every section is clean and the final closure reviewer has signed off (`gate_semantic.md`
-S31). See `red_team_protocol.md`.
+S31). See `review_process.md`.
 
 **Figure synthesis** (`figure_synthesis_guide.md`). A three-mode workflow (spec → generate →
 critique) for non-data figures — architecture diagrams, pipeline flows, concept illustrations — with
@@ -86,9 +92,9 @@ paper-writing-skill/
 ├── brainstorming_guide.md         # 34 questions across 6 phases
 ├── story_mode.md                  # From a group's existing record to a story and outline
 ├── figure_synthesis_guide.md      # Non-data figure workflow
-├── red_team_protocol.md           # Independent, evidence-gated review
+├── review_process.md              # How the author runs a section review
 ├── loop_mode.md                   # Resumable /loop audit-and-fix
-├── setup                          # One-command installer
+├── .claude-plugin/                # Plugin and marketplace manifests
 ├── DESIGN.md                      # Rationale + evidence behind the rules
 ├── author_profile/                # Editorial rules (defaults, customizable)
 │   ├── editorial_principles.md    #   14 principles with evidence
@@ -129,13 +135,15 @@ This repository is public, so every example in it is synthetic. A research group
 
 ## Troubleshooting
 
-- **`/paper-writing` not recognized** — re-run `./setup`; check `ls ~/.claude/skills/paper-writing/SKILL.md`.
+- **`/paper-writing` not recognized** — check that `claude plugin list` shows
+  `paper-writing@paper-writing-skill`, and install it if not (Quick Start). The full name `/paper-writing:paper-writing` also works.
 - **Rules not being followed** — invoke `/paper-writing` explicitly at the start; the skill only
   activates when invoked.
 - **Start a paper's context over** — delete `project_context.md` and invoke `/paper-writing` again.
-- **Updated the repo but Claude uses old rules** — run `./setup` again after `git pull`.
+- **Updated the repo but Claude uses old rules** — start a new session or run `/reload-plugins`.
 
-Always edit files in this repo, not in `~/.claude/skills/`; `./setup` copies them into place.
+Always edit files in this repo. A plugin installed from GitHub is a copy in Claude Code's plugin
+cache that an update replaces, so customize a fork instead.
 
 ## License
 

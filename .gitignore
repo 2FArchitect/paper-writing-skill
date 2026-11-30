@@ -13,3 +13,9 @@ reflections/
 *~
 .vscode/
 .idea/
+
+# Python bytecode
+__pycache__/
+
+# bash-guard: local test files (real commands from your own projects)
+hooks/bash-guard/tests/local/

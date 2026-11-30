@@ -4,7 +4,7 @@ A practical guide for students. `README.md` explains what the skill is; this fil
 
 ## 1. Before you start
 
-- **Install.** `git clone https://github.com/SNL-UCSB/paper-writing-skill.git && cd paper-writing-skill && ./setup`. Re-run `./setup` after every `git pull`; Claude reads the installed copy in `~/.claude/skills/paper-writing/`.
+- **Install.** `git clone https://github.com/SNL-UCSB/paper-writing-skill.git && cd paper-writing-skill && claude plugin install paper-writing --marketplace "$PWD"` (and `python3 -m pip install --user pyyaml` if PyYAML is missing). The plugin is read from your clone, so a `git pull` takes effect at the next session (or after `/reload-plugins`).
 - **Pre-submission checks** need `pdfinfo` and `pdffonts` (from poppler: `brew install poppler` or your package manager).
 - **Paper layout.** The style gate's grep commands assume sections live in `sections/*.tex`. If your paper is one file or uses another layout, say so at the start of the session ("my sections are in `paper.tex`").
 - **Have ready:** the target venue and page limit; your draft (if any); results (tables, figure files); notes from meetings; the reviews (if revising).
@@ -78,7 +78,7 @@ claude
 - `author_profile/craft_reference.md`: sentence length, tone, registers.
 - `section_rhetorical_moves/` and `writing_checklists/`: add examples from your field.
 
-Edit your fork, then run `./setup` again.
+Edit your fork's clone; the next session (or `/reload-plugins`) reads the change.
 
 ## 8. What not to use it for
 
@@ -93,8 +93,8 @@ This repository is public. Your `project_context.md`, story-mode notes, ledgers 
 
 ## 10. Troubleshooting
 
-- **`/paper-writing` is not recognized:** run `./setup`, then check `ls ~/.claude/skills/paper-writing/SKILL.md`.
+- **`/paper-writing` is not recognized:** check that `claude plugin list` shows `paper-writing@paper-writing-skill`; if not, install it (section 1).
 - **The grep gate finds nothing:** your sections are not in `sections/*.tex`; tell Claude where they are.
 - **Too many passive-voice hits on correct sentences:** relax the check in your fork (section 7).
 - **The skill starts when you did not want it:** its description triggers on paper-writing requests; say "without the paper-writing skill" for a one-off.
-- **Claude uses old rules after you edited the repo:** run `./setup` again.
+- **Claude uses old rules after you edited the repo:** start a new session or run `/reload-plugins`.

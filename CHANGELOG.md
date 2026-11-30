@@ -2,6 +2,48 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-11-29 — Red-team protocol removed; reference fixes from the fork audit
+
+- `red_team_protocol.md`, `rules/RT1-reviewer-instructions.md`, `rules/SK19-independent-review-step.md`
+  and the parked `modes/run-review.md` are removed: `review_process.md` is the review process.
+  References in `README.md`, `DESIGN.md`, `loop_mode.md`, `review_process.md`, `modes/reviewer.md`
+  and `rules/SK3` now point at `review_process.md`; `loop_mode.md` steps 3d and 4 defer to it instead
+  of "spawn a fresh subagent" and "fix every finding".
+- `modes/draft.md`: one line after the audit says to run the independent review as
+  `review_process.md` describes (no loaded file said when to run it).
+- `rules/S9`: the writing reviewer's block loses the term-map item, which was an author instruction
+  and named a file the reviewer is not sent; the two checks a reader can make remain.
+- `rules/S20`: no longer scoped to abstract, intro and conclusion; its second sentence applies to
+  every section.
+- `scripts/review.py`: the auto-grep skips Markdown table separator rows and the `!` of image
+  syntax, which produced false M1 and M15 hits on every table and figure.
+- M2, M3, M5, M11, M12, M16, M17, M18, M19: the author's block starts with the rule's number, as the
+  reviewer's does, so a fix can be recorded by ID.
+- M1: exception added, an en-dash between two numbers is a range, not a dash (the review copy renders
+  `--` ranges as `–`), and the Unicode grep no longer matches an en-dash with a digit on both sides.
+- `agents/reviewer-writing.md`: one sentence says the project's instructions name where the rendered
+  pages are and to use them for layout and float questions (A5–A9).
+- `craft_reference.md`, base register: "Interpret figures, don't just cite", from the removed quick
+  reference, which had been its only home for the author.
+
+## [Unreleased] — 2026-11-29 — The skill is a Claude Code plugin
+
+- `.claude-plugin/plugin.json` and `marketplace.json`: the repo is a plugin and its own marketplace.
+  The plugin supplies the skill, the agents (`paper-writing:<name>`; `--agent <name>` still finds
+  them) and the hooks.
+- `hooks/hooks.json`: the paper_guard and bash-guard hooks `setup` used to write into
+  `~/.claude/settings.json`, same commands. SKILL.md's frontmatter hooks name `${CLAUDE_PLUGIN_ROOT}`
+  instead of paths `setup` filled in.
+- Include lines are expanded when the skill loads, not at install: `scripts/expanded_view.py`
+  (run by `mode_files.sh`) writes an expanded copy into the plugin's data folder, replaced whole
+  when a source file changes; `mode_files.sh` lists the mode files from it and says where it is. SKILL.md's
+  `@review_process.md` line became a `!` line. `expand_includes.py` parses each rule file once per
+  run, with libyaml when available (the whole tree: 0.7 s, down from several seconds).
+- `mode_files.sh` creates a default `.paper-writing/bash-guard.json` (`paper/`, `paper-data/`)
+  in a project that has none.
+- `setup` is gone: install with `claude plugin install paper-writing --marketplace <clone>`. The
+  `[paper-writing]` auto-mode `soft_deny` rule it wrote is dropped; bash-guard covers those writes.
+
 ## [Unreleased] — 2026-11-17 — Reviewers report problems; the author decides the fix
 
 - `gate_semantic.md` (header) and `red_team_protocol.md`: a reviewer's finding gives the line and

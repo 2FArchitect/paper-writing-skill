@@ -1,0 +1,8 @@
+{
+  "name": "paper-writing",
+  "description": "Research paper writing assistant: the SNL lab's editorial principles and voice profile (customizable), a staged writing workflow, reviewer agents and enforcement hooks.",
+  "author": {
+    "name": "Arpit Gupta"
+  },
+  "license": "MIT"
+}
