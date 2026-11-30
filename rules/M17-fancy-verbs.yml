@@ -20,7 +20,7 @@ notes: |
 
 author:
   text: |
-    **Avoid fancy words, foreign flourishes, and offbeat jargon.** Prefer the short, standard word.
+    **M17. Avoid fancy words, foreign flourishes, and offbeat jargon.** Prefer the short, standard word.
   why:
   examples: &ex
     good: ['run', 'send', 'narrow', 'gather', 'coordinate', 'manage', 'use', 'build', 'combine', 'start', 'examine', 'address', 'reveal', 'explain', 'again']

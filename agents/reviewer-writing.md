@@ -30,7 +30,7 @@ DO NOT run `git` at all. Readers of the article will have no access to the repos
 
 ## Pages and figures
 
-For figures, also use the journal's figure rules and the dataviz skill.
+The project's instructions name where the rendered pages and figures are; use the pages for layout and float questions. For figures, also use the journal's figure rules and the dataviz skill.
 
 ## What to look for
 

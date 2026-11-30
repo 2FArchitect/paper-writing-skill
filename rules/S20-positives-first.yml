@@ -1,7 +1,7 @@
 id: S20
 title: "Positives-first"
 severity: MAJOR
-applies: {"sections": ["abstract", "intro", "conclusion"]}
+applies: {}
 source:
   - rules/S20-positives-first.md
 exceptions: []

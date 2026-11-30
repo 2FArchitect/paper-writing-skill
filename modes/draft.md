@@ -19,3 +19,5 @@
 @../rules/SK8-section-checklists.md
 
 @audit.md
+
+After the Mandatory Style Audit above, run the independent review of the section as "How the author runs a section review" (`review_process.md`, loaded with SKILL.md) says.

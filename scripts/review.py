@@ -76,8 +76,16 @@ def review_text(review_copy, section):
     else:
         start = next(i for i, l in enumerate(lines) if re.match(rf"^# {re.escape(section)} ", l))
         end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("# ")), len(lines))
-    return [(n + 1, lines[n]) for n in range(start, end)
-            if lines[n].strip() and not lines[n].lstrip().startswith("<!--")]
+    out = []
+    for n in range(start, end):
+        line = lines[n]
+        if not line.strip() or line.lstrip().startswith("<!--"):
+            continue
+        if re.fullmatch(r"\s*\|?[\s:|-]+\|?\s*", line):  # a Markdown table separator row holds no prose
+            continue
+        line = re.sub(r"^(\s*)!\[", r"\1[", line)  # the "!" of Markdown image syntax is not prose
+        out.append((n + 1, line))
+    return out
 
 
 CONTEXT_WORDS = 10  # either side of a match: about one average sentence (craft_reference.md, ~21-word mean)

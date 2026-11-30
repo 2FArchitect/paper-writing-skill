@@ -19,7 +19,7 @@ grep:
 
 author:
   text: |
-    **Positive form.** Assert what IS. `not honest` → `dishonest`; `did not remember` → `forgot`.
+    **M2. Positive form.** Assert what IS. `not honest` → `dishonest`; `did not remember` → `forgot`.
     Use `not` only for a real factual absence, never as a rhetorical move.
   why:
   examples: &ex

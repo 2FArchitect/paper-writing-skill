@@ -68,7 +68,7 @@ by mechanism:
 re-runs the greps and applies the semantic gate with a fresh-reader lens, returning findings — not a
 yes/no. Run it iteratively via `/loop` (`loop_mode.md`), which keeps a disk-backed ledger and stops
 itself when every section is clean and the final closure reviewer has signed off (`gate_semantic.md`
-S31). See `red_team_protocol.md`.
+S31). See `review_process.md`.
 
 **Figure synthesis** (`figure_synthesis_guide.md`). A three-mode workflow (spec → generate →
 critique) for non-data figures — architecture diagrams, pipeline flows, concept illustrations — with
@@ -92,7 +92,7 @@ paper-writing-skill/
 ├── brainstorming_guide.md         # 34 questions across 6 phases
 ├── story_mode.md                  # From a group's existing record to a story and outline
 ├── figure_synthesis_guide.md      # Non-data figure workflow
-├── red_team_protocol.md           # Independent, evidence-gated review
+├── review_process.md              # How the author runs a section review
 ├── loop_mode.md                   # Resumable /loop audit-and-fix
 ├── .claude-plugin/                # Plugin and marketplace manifests
 ├── DESIGN.md                      # Rationale + evidence behind the rules

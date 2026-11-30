@@ -15,7 +15,7 @@ notes: |
 
 author:
   text: |
-    **Active voice, present tense, direct verbs.** No exceptions.
+    **M11. Active voice, present tense, direct verbs.** No exceptions.
   why:
   examples: &ex
     good: ['Y achieves X', 'we evaluate', 'we collect']

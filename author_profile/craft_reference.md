@@ -27,6 +27,7 @@ The default for a systems/ML paper that designs something and measures it.
   agent in the subject slot, not "the existence of X." Every mechanism, baseline, and metric has a
   proper name; if a term could apply to any paper in the field, it does not belong.
 - **Numbers, not adjectives.** "2–4× higher savings," never "significant savings."
+- **Interpret figures, don't just cite.** "Figure 3 shows that X, confirming Y," not "See Figure 3."
 - **Positive form.** Assert what IS. `not honest` → `dishonest`; `did not remember` → `forgot`.
   Use `not` only for a real factual absence, never as a rhetorical move.
 - **Omit needless words.** Every word tells.

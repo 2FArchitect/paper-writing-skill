@@ -96,7 +96,7 @@ Two design commitments drive this:
 1. **Enforcement, not just coverage.** A live-review audit found the failure mode was not too few
    rules but *self-certification* — the agent that wrote the prose graded its own audit and skipped
    the greps. So review is independent (a reviewer that did not write the text), evidence-gated
-   (paste the grep output, not "audited"), and loopable to closure (`red_team_protocol.md`,
+   (paste the grep output, not "audited"), and loopable to closure (`review_process.md`,
    `loop_mode.md`). More rules that never get run is worse than fewer rules that do.
 
 2. **Rules stand on their own.** Checks are stated as self-justifying rules, not attributed to

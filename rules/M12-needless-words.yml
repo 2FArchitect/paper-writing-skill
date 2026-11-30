@@ -14,7 +14,7 @@ notes: |
 
 author:
   text: |
-    **Omit needless words.** Every word tells.
+    **M12. Omit needless words.** Every word tells.
   why:
   examples: &ex
     good: ['whether', 'to', 'no doubt', 'because', 'since', 'this subject']

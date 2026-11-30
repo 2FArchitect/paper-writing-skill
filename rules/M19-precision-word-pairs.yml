@@ -11,7 +11,7 @@ grep:
 
 author:
   text: &text |
-    **Precision word pairs (inspect each hit for the wrong member).** Not banned, but frequently
+    **M19. Precision word pairs (inspect each hit for the wrong member).** Not banned, but frequently
     misused. Flag and check: `affect`/`effect` · `imply`/`infer` ·
     `comprise` (avoid "is comprised of") · `data is` (data is plural) · `fewer`/`less` ·
     `farther`/`further` · `that`/`which` (restrictive vs. nonrestrictive) · `unique` (no "very

@@ -1,6 +1,6 @@
 ## How the author runs a section review
 
-This is the independent review stage of the paper-writing skill (`red_team_protocol.md`) as the
+This is the independent review stage of the paper-writing skill as the
 review script runs it. Two reviewer agents, `${CLAUDE_SKILL_DIR}/agents/reviewer-facts.md` and
 `${CLAUDE_SKILL_DIR}/agents/reviewer-writing.md`, are asked the skill's and the project's rules one question at
 a time by `${CLAUDE_SKILL_DIR}/scripts/review.py` (see "Question IDs"). The agent files say what a reviewer checks, how
@@ -19,8 +19,7 @@ The skill's protocol expects a reviewer spawned with a prompt. Here:
 - Reviewers get nothing a reader would not have: no controlling idea, `project_context.md`,
   decisions log, term list, notes, or earlier findings and decisions. Fresh reviewers are not sent the points earlier reviewers accepted.
 - You may decline a finding with a reply the reviewer can check in the article, or with the user's
-  preference (see "When to involve the user"). The skill's author "fixes every finding"
-  (`red_team_protocol.md`; `loop_mode.md` step 4).
+  preference (see "When to involve the user").
 
 ### Before a pass
 

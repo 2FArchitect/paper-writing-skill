@@ -6,8 +6,6 @@ by ID; until then this file is where reviewer text is collected. Two groups: rev
 
 ## Reviewer only
 
-@../rules/RT1-reviewer-instructions.md
-
 @../author_profile/gate_semantic.md
 
 ## Principle 1: Introduction-Twice (Draft 0 → Evaluation → Final Introduction)

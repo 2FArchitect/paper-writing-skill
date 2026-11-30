@@ -16,7 +16,7 @@ notes: |
 
 author:
   text: |
-    **Cut the last sentence.** Machine prose (and eager student prose) adds a summarizing or
+    **M3. Cut the last sentence.** Machine prose (and eager student prose) adds a summarizing or
     uplifting closer to most paragraphs. Delete it unless it states a new fact.
   why:
   examples: {good: [], bad: []}
