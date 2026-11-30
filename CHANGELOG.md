@@ -2,6 +2,18 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-11-30 — The facts reviewer's greps run in review.py
+
+- `scripts/review.py` runs the facts reviewer's greps itself, as it does the writing reviewer's:
+  text greps on the section's `.tex` files read as they print (`tex_source.py` with the macro
+  cache; the section is found by its `\section` title, from its `\section` to the next), each hit
+  shown in the source as `<file>:<line>: …`; `target: bib` greps (S32's) on the `.bib` files the
+  paper's `\bibliography` names. Its questions no longer carry a "Grep aid" block to run, except
+  for a grep with nothing to run on (no main `.tex` known: `--tex-main`, default the one the cache
+  was built from). The writing reviewer's questions are unchanged.
+- `scripts/tex_source.py`: `CACHE` and `load_cache`, shared by `review.py` and the hook.
+- `rules/SCHEMA.md`, `CLAUDE.md`: say which text each reviewer's greps run on.
+
 ## [Unreleased] — 2026-11-30 — Mechanical greps after every .tex edit, on the text a reader sees
 
 - `hooks/mechanical_check.py` (PostToolUse, Write|Edit|MultiEdit; registered in `hooks/hooks.json`):

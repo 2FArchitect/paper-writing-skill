@@ -29,8 +29,7 @@ SKILL = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SKILL / "scripts"))
 
-CACHE = Path("build") / "tex-printed.json"     # relative to the project folder
-PASS = ("Mechanical grep checks pass on the lines this edit changed. This is not a sign that the "
+PASS =("Mechanical grep checks pass on the lines this edit changed. This is not a sign that the "
         "text is correct, only that it passed the mechanical checks.")
 
 
@@ -89,17 +88,14 @@ def marked(source_line, spans):
 def check(project, path, tool, tool_input, tool_response):
     import regex                                  # rule patterns use regex, as review.py does
     import review
-    from tex_source import Document, render
+    from tex_source import CACHE, Document, load_cache, render
 
     text = Path(path).read_text(encoding="utf-8")
     lines = changed_lines(tool, tool_input, tool_response, text)
     if not lines:
         return None
-    cache, note = {}, []
-    cache_file = Path(project) / CACHE
-    if cache_file.exists():
-        cache = json.loads(cache_file.read_text(encoding="utf-8"))
-    else:
+    cache, note = load_cache(project), []
+    if not cache:
         note.append(f"No macro cache at {CACHE} (scripts/tex_cache.py writes it after a build): "
                     "every macro call was read as \"?\".")
     doc = Document(text, cache.get("specs"))

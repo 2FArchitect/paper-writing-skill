@@ -78,9 +78,11 @@ git history. `scripts/check_rules.py` validates every file (run it after editing
   is the only place that decides membership and order.
 - The reviewers' questions are not in the mode files: `scripts/review.py` asks each reviewer every rule
   that has its actor block (`facts`, `writing`), filtered by `applies.sections`, one rule per question.
-  For the writing reviewer `review.py` runs the rule's
-  text greps on the text under review and puts each match (line number, about ten words either side) in the question; with no matches the
-  rule is asked without them, or skipped when the rule has `grep_hits_only: true`.
+  `review.py` runs the rule's greps itself and puts each match (where it is, about ten words either
+  side) in the question: for the writing reviewer on the section in the review copy; for the facts
+  reviewer on the section's `.tex` read as it prints (each hit shown in the source), and `target: bib`
+  greps on the `.bib` files. With no matches the rule is asked without them, or skipped when the rule
+  has `grep_hits_only: true`. A grep with nothing to run on is printed for the reviewer to run.
 - A project can override a rule: `<project>/.paper-writing/rules/<ID>-*.yml` with the same `id`
   replaces the skill's file for that project (`scripts/review.py` reads them; the install-time mode files do not). A project file with no actor blocks switches the rule
   off. Project-only rules use the same format.

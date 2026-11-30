@@ -62,6 +62,19 @@ SKIP_ENVS = {"verbatim", "verbatim*", "Verbatim", "lstlisting", "minted", "comme
 
 PLACEHOLDER = "?"
 
+CACHE = "build/tex-printed.json"   # where tex_cache.py's cache is read from, relative to the project
+
+
+def load_cache(project):
+    """The project's macro cache (tex_cache.py), or {} when there is none."""
+    import json
+    import os
+    path = os.path.join(str(project), CACHE)
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
 
 LIGATURES = (("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"),
              ("'", "’"), ("`", "‘"), (" ", " "))
