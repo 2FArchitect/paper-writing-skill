@@ -4,7 +4,7 @@ A practical guide for students. `README.md` explains what the skill is; this fil
 
 ## 1. Before you start
 
-- **Install.** `git clone https://github.com/SNL-UCSB/paper-writing-skill.git && cd paper-writing-skill && claude plugin install paper-writing --marketplace "$PWD"` (and `python3 -m pip install --user pyyaml` if PyYAML is missing). The plugin is read from your clone, so a `git pull` takes effect at the next session (or after `/reload-plugins`).
+- **Install.** `git clone https://github.com/SNL-UCSB/paper-writing-skill.git && cd paper-writing-skill && claude plugin install paper-writing --marketplace "$PWD"` (and `python3 -m pip install --user pyyaml regex` if PyYAML or regex is missing). The plugin is read from your clone, so a `git pull` takes effect at the next session (or after `/reload-plugins`).
 - **Pre-submission checks** need `pdfinfo` and `pdffonts` (from poppler: `brew install poppler` or your package manager).
 - **Paper layout.** The style gate's grep commands assume sections live in `sections/*.tex`. If your paper is one file or uses another layout, say so at the start of the session ("my sections are in `paper.tex`").
 - **Have ready:** the target venue and page limit; your draft (if any); results (tables, figure files); notes from meetings; the reviews (if revising).

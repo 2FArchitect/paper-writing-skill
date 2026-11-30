@@ -2,6 +2,16 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-11-30 — Rule patterns compiled with the regex package
+
+- `scripts/review.py` (the writing reviewer's auto-grep) and `scripts/check_rules.py` compile rule
+  patterns with the `regex` package instead of `re`. `regex` accepts POSIX classes such as
+  `[[:alnum:]]`, which `re` reads as a literal set (it warns "Possible nested set" and matches
+  nothing intended), so patterns written for grep can be used as written. Its default mode is
+  compatible with `re`; the current patterns use no syntax the two read differently, and
+  `check_rules.py` and `review.py --dry-run` give the same output with either.
+- `README.md`, `USAGE.md`, `CLAUDE.md`: the install line adds `regex` to `pyyaml`.
+
 ## [Unreleased] — 2026-11-29 — Red-team protocol removed; reference fixes from the fork audit
 
 - `red_team_protocol.md`, `rules/RT1-reviewer-instructions.md`, `rules/SK19-independent-review-step.md`

@@ -12,7 +12,7 @@ A Claude Code **skill** (invoked via `/paper-writing`) that encodes the writing 
 claude plugin install paper-writing --marketplace /path/to/this/repo
 ```
 
-This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML (`python3 -m pip install --user pyyaml`). Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
+This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML and regex (`python3 -m pip install --user pyyaml regex`); rule patterns are compiled with `regex`, not `re`. Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
 
 The plugin supplies the skill (root `SKILL.md`), the agents (`agents/`) and the hooks (`hooks/hooks.json` for every session; `SKILL.md`'s frontmatter hooks once `/paper-writing` is invoked).
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check rules/*.yml (or the folder given, e.g. a project's .paper-writing/rules): parse, required keys, actor shape, and that each rule's bad examples match its
 grep patterns while its good examples do not (examples double as regex tests). Exit 1 on any error."""
-import glob, os, re, sys
+import glob, os, sys
+import regex  # rule patterns use the regex package, not re (same engine as review.py)
 import yaml
 
 META = {"id", "title", "severity", "applies", "merged", "source", "exceptions", "grep", "grep_hits_only", "notes"}
@@ -12,10 +13,10 @@ errors, warnings = [], []
 def compile_greps(rule):
     out = []
     for g in rule.get("grep") or []:
-        flags = re.I if "i" in (g.get("flags") or "") else 0
+        flags = regex.I if "i" in (g.get("flags") or "") else 0
         try:
-            out.append(re.compile(g["pattern"], flags | re.M))
-        except re.error as e:
+            out.append(regex.compile(g["pattern"], flags | regex.M))
+        except regex.error as e:
             errors.append(f"{rule['id']}: bad regex {g['pattern']!r}: {e}")
     return out
 

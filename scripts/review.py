@@ -36,6 +36,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import regex  # rule patterns use the regex package, not re (POSIX classes such as [[:alnum:]] work)
 import yaml  # PyYAML
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -106,7 +107,7 @@ def hits(rule, text):
     for g in rule.get("grep") or []:
         if g.get("target"):
             continue
-        rx = re.compile(g["pattern"], re.I if "i" in (g.get("flags") or "") else 0)
+        rx = regex.compile(g["pattern"], regex.I if "i" in (g.get("flags") or "") else 0)
         for n, line in text:
             out += [(n, m.start(), f"{n}: {snippet(line, m)}") for m in rx.finditer(line)]
     return [t for _, _, t in sorted(set(out))]
