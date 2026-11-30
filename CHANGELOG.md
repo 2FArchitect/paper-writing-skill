@@ -2,6 +2,36 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-11-30 — Mechanical greps after every .tex edit, on the text a reader sees
+
+- `hooks/mechanical_check.py` (PostToolUse, Write|Edit|MultiEdit; registered in `hooks/hooks.json`):
+  in /paper-writing sessions, after each edit of a `.tex` file in the project, runs the text greps
+  of every rule with an `author` block (skill and project rules, loaded as `review.py` loads them)
+  on the lines the edit changed (the whole file for Write) and returns the hits as context for the
+  agent: `ID: title`, the grep's hint, then `- <line>: <the .tex line, the match in **bold**>`, or
+  a line saying the checks pass. It never blocks an edit. Rules limited to section kinds are left
+  out until something declares a file's kind (`section_kind`).
+- `scripts/tex_source.py`: parses a `.tex` file with pylatexenc and renders it as the text a reader
+  sees, every character mapped back to its source span, so the greps run on prose and each hit is
+  shown on the `.tex` line. A macro call reads as its macro's template, else as the text the last
+  probe build saw it print, else as `?`.
+- `scripts/tex_cache.py` and `scripts/texprobe/` (`pwprobe.sty`, `pwprobe.lua`): one extra LuaLaTeX
+  run after the paper's build, reusing its `.aux` and `.bbl`, records what every macro call printed
+  and writes `<build dir>/tex-printed.json`. The paper's files are not changed: markers are inserted
+  into the lines as TeX reads them, a LuaTeX attribute carries each call's id, and the text is read
+  from each shipped page. `--compare-pdf` checks that the probe build's text equals the paper's PDF.
+  It starts from the macros the last cache had to leave unwrapped, so a build normally costs one
+  LuaLaTeX run (`--fresh` tries them all again). LuaLaTeX only.
+- `README.md`, `USAGE.md`, `CLAUDE.md`: the install line adds `pylatexenc`.
+- The author no longer runs the text greps by hand: `gate_mechanical.md` loses Part C (the
+  generated bash block, `@@grep-script`) and its "report the grep counts" lines and says the
+  greps run after every edit; `rules/SK6` (items 0 and 6, Process step a), `rules/SK3`,
+  `loop_mode.md` (step 3a, the ledger's grep counts), `review_process.md` ("Before a pass" step 1,
+  the ledger line) and `rules/SCHEMA.md`'s `grep` comment say the same. `USAGE.md` drops the
+  `sections/*.tex` layout note and says how the cache is made. The artifact gate's compile-log
+  greps (A1–A4) are unchanged: the hook does not read the log. `expand_includes.py` still renders
+  `@@grep-script`; no file uses it now.
+
 ## [Unreleased] — 2026-11-30 — Rule patterns compiled with the regex package
 
 - `scripts/review.py` (the writing reviewer's auto-grep) and `scripts/check_rules.py` compile rule

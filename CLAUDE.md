@@ -12,7 +12,7 @@ A Claude Code **skill** (invoked via `/paper-writing`) that encodes the writing 
 claude plugin install paper-writing --marketplace /path/to/this/repo
 ```
 
-This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML and regex (`python3 -m pip install --user pyyaml regex`); rule patterns are compiled with `regex`, not `re`. Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
+This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML, regex and pylatexenc (`python3 -m pip install --user pyyaml regex pylatexenc`); rule patterns are compiled with `regex`, not `re`, and LaTeX is parsed with pylatexenc, never with a regex. Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
 
 The plugin supplies the skill (root `SKILL.md`), the agents (`agents/`) and the hooks (`hooks/hooks.json` for every session; `SKILL.md`'s frontmatter hooks once `/paper-writing` is invoked).
 
@@ -33,7 +33,7 @@ style layer is organized into three files by mechanism — one mechanical gate, 
 one positive craft reference:
 - `editorial_principles.md` — 14 cross-paper principles with evidence from forensic revision analysis
 - `craft_reference.md` — how to write (the positive layer): sentence-level style (~21-word mean, claim-first, active voice, named-over-vague) and three registers (base/terse, conceptual/position, warm/narrative)
-- `gate_mechanical.md` — the single greppable style gate (M1–M18): em-dashes, antithesis, intensifiers, banned/pompous/fancy words, passive voice, wordiness, term-drift — one grep script
+- `gate_mechanical.md` — the single greppable style gate (M1–M18): em-dashes, antithesis, intensifiers, banned/pompous/fancy words, passive voice, wordiness, term-drift; its greps run after every `.tex` edit (`hooks/mechanical_check.py`)
 - `gate_semantic.md` — the single reader-judgment gate (every S-numbered item): define-before-use, followability, coherence/consistency, rigor/grounding, honest positioning, figures, closure gate
 - `compression_patterns.md` — 7 compression operations with before/after examples
 - `rhetorical_moves.md` — cross-section move sequences

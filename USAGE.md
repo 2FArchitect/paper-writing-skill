@@ -4,9 +4,9 @@ A practical guide for students. `README.md` explains what the skill is; this fil
 
 ## 1. Before you start
 
-- **Install.** `git clone https://github.com/SNL-UCSB/paper-writing-skill.git && cd paper-writing-skill && claude plugin install paper-writing --marketplace "$PWD"` (and `python3 -m pip install --user pyyaml regex` if PyYAML or regex is missing). The plugin is read from your clone, so a `git pull` takes effect at the next session (or after `/reload-plugins`).
+- **Install.** `git clone https://github.com/SNL-UCSB/paper-writing-skill.git && cd paper-writing-skill && claude plugin install paper-writing --marketplace "$PWD"` (and `python3 -m pip install --user pyyaml regex pylatexenc` if any of them is missing). The plugin is read from your clone, so a `git pull` takes effect at the next session (or after `/reload-plugins`).
 - **Pre-submission checks** need `pdfinfo` and `pdffonts` (from poppler: `brew install poppler` or your package manager).
-- **Paper layout.** The style gate's grep commands assume sections live in `sections/*.tex`. If your paper is one file or uses another layout, say so at the start of the session ("my sections are in `paper.tex`").
+- **The style gate's greps** run on their own after every `.tex` edit, on the lines the edit changed, wherever the file is. They read each macro as the text it printed in the last build, from `build/tex-printed.json`: run `scripts/tex_cache.py --main <main.tex> --build-dir build` after your build to write it (LuaLaTeX only). Without it, every macro reads as "?".
 - **Have ready:** the target venue and page limit; your draft (if any); results (tables, figure files); notes from meetings; the reviews (if revising).
 - **Use git in your paper repository.** The skill edits files; commits let you see and undo every change.
 - **The rules are a lab house style.** Zero passive voice, no hedging and the banned-word lists are one lab's defaults. Your advisor's style and the venue's norms win. Fork the repo and adjust `author_profile/` (section 7) before relying on the gate.
@@ -94,7 +94,7 @@ This repository is public. Your `project_context.md`, story-mode notes, ledgers 
 ## 10. Troubleshooting
 
 - **`/paper-writing` is not recognized:** check that `claude plugin list` shows `paper-writing@paper-writing-skill`; if not, install it (section 1).
-- **The grep gate finds nothing:** your sections are not in `sections/*.tex`; tell Claude where they are.
+- **The grep check reads macros as "?":** there is no `build/tex-printed.json`, or it is older than the macros; run `scripts/tex_cache.py` after building (section 1).
 - **Too many passive-voice hits on correct sentences:** relax the check in your fork (section 7).
 - **The skill starts when you did not want it:** its description triggers on paper-writing requests; say "without the paper-writing skill" for a one-off.
 - **Claude uses old rules after you edited the repo:** start a new session or run `/reload-plugins`.

@@ -1,5 +1,5 @@
 {
-  "description": "paper-writing enforcement: paper_guard.py applies the skill's rules in sessions where /paper-writing was invoked, including their subagents; bash-guard blocks Bash commands that may modify a project's protected files (projects opt in with .paper-writing/bash-guard.json).",
+  "description": "paper-writing enforcement: paper_guard.py applies the skill's rules in sessions where /paper-writing was invoked, including their subagents; bash-guard blocks Bash commands that may modify a project's protected files (projects opt in with .paper-writing/bash-guard.json); mechanical_check.py runs the rules' greps on the .tex lines each edit changed and tells the agent what matched (it never blocks an edit).",
   "hooks": {
     "PreToolUse": [
       {
@@ -13,6 +13,14 @@
         "matcher": "Write|Edit|MultiEdit|NotebookEdit",
         "hooks": [
           {"type": "command", "command": "test -f \"${CLAUDE_PLUGIN_ROOT}/hooks/paper_guard.py\" && python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/paper_guard.py\" edit || true"}
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {"type": "command", "command": "test -f \"${CLAUDE_PLUGIN_ROOT}/hooks/mechanical_check.py\" && python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/mechanical_check.py\" || true"}
         ]
       }
     ],

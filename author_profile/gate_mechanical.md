@@ -2,9 +2,10 @@
 
 > The ONE place for every mechanically detectable style rule. Merges what used to live in three
 > separate grep scripts (de-AI, Elements-of-Style, hardening) plus the base voice profile's
-> banned-word lists. Run it on every `.tex` edit in the base gate, and again in the red-team/loop
-> pass. **Report the grep counts, not "audited."** Every hit is either fixed or explicitly
-> justified before the edit is reported done. A mental pass is not a run.
+> banned-word lists. Its greps run on their own: after every `.tex` edit, the plugin's
+> `hooks/mechanical_check.py` runs them on the lines the edit changed, on the text as it prints, and
+> returns each hit with the edit's result. Every hit it reports is either fixed or explicitly
+> justified before the edit is reported done.
 
 This gate holds the checks a regex can catch. Reader-judgment checks (define-before-use,
 followability, coherence, grounding) are the Semantic Gate's S rules, run by the reviewers. Positive
@@ -55,12 +56,3 @@ Each rule states the ban, then a wrong→right example.
 ---
 
 @../rules/M19-precision-word-pairs.yml
-
----
-
-## Part C — The grep script (RUN THIS; do not eyeball)
-
-@@grep-script
-
-Report the per-category hit counts in the audit summary. "Clean" means every hit fixed or
-justified, with the counts shown.

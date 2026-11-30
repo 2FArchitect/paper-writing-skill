@@ -21,7 +21,7 @@ merged: [CE4]              # IDs whose text now lives in this file (so old findi
 source:                    # file:line of every sentence used
   - rules/M5-banned-adjectives.md
 exceptions: []             # the rule's own exception clauses; a property of the rule, shared by every actor
-grep:                      # shared tool; the author runs it in the audit, the writing reviewer as question M
+grep:                      # shared tool; run on the author's changed lines after each edit, the writing reviewer as question M
   - {pattern: '...', flags: i, action: replace, hint: '...'}
 grep_hits_only: true       # reviewers are asked this rule only when its greps match the text under review
 notes:                     # things noticed, not changed
