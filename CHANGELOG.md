@@ -2,6 +2,35 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-12-01 — The facts reviewer's text greps run on the review copy
+
+- `scripts/review.py`: the facts reviewer's text greps (no `target`) run on the section in the
+  review copy, as the writing reviewer's do, with hits as `<line>: …`; the `.tex` is no longer read
+  for them (the macro cache, `\section` matching and source-mapped hits are gone from `review.py`;
+  the post-edit hook still reads the `.tex` that way). The main `.tex` (`--tex-main`, or the one the
+  macro cache was built from) is now used only to find the `.bib` files for `target: bib` greps.
+- `rules/SCHEMA.md`: documents the `grep` entry's fields, and `target` (none, `bib`,
+  `compile-log`): what each runs on and which script runs it. `CLAUDE.md`: says so.
+- `scripts/prebuild.sh` and `scripts/postbuild.sh`: a paper's build script calls the first before
+  it builds and the second after, with `--main`, `--build-dir`, `--pdf` and `--lualatex`, so the
+  plugin's build steps change without changing each paper's build. The post-build writes the
+  macro cache (`tex_cache.py`); the pre-build does nothing yet. `USAGE.md` says to call them.
+- `hooks/bash-guard/allowlist.json`: `lualatex` is on the read-only list (blocked with
+  `-shell-escape` or `--enable-write18`), so `scripts/tex_cache.py`'s probe build, which runs it in
+  the paper's source folder, is no longer blocked. Two tests that used `lualatex` as an unlisted
+  program use `latexmk`; three new tests cover `lualatex`.
+
+## [Unreleased] — 2026-11-30 — Reviewers are never handed a grep to run
+
+- `scripts/review.py`: the "Grep aid" block (`grep_aid`, a bash block of the greps the script did
+  not run itself, for the reviewer to run) is removed. Before a review starts, every grep of every
+  rule asked of the reviewer is checked to have text to run on; if one has none, the review does
+  not start and the author is told which rules and why (for the facts reviewer: no main `.tex`
+  known, i.e. no macro cache and no `--tex-main`; no `.bib` named; no `\section` matching the
+  heading). With `--tex-main` and no cache, the facts reviewer's greps run with every macro read as
+  "?", and a note says so. The writing reviewer's questions are unchanged.
+- `rules/SCHEMA.md`: says so.
+
 ## [Unreleased] — 2026-11-30 — The facts reviewer's greps run in review.py
 
 - `scripts/review.py` runs the facts reviewer's greps itself, as it does the writing reviewer's:

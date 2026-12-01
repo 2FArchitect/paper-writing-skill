@@ -3,7 +3,7 @@
 
   tex_cache.py --main paper/source/main.tex --build-dir build [--compare-pdf build/pdf/main.pdf]
 
-Run after the paper's own build: the probe build reuses that build's .aux and .bbl, so citations
+Run after the paper's own build (scripts/postbuild.sh runs it; a paper's build calls that last): the probe build reuses that build's .aux and .bbl, so citations
 and cross-references print as they do in the paper. The paper's files are not changed and nothing
 is written to the build folder except the cache (--out, default <build dir>/tex-printed.json),
 which hooks/mechanical_check.py reads.

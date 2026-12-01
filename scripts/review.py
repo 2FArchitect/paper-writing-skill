@@ -10,14 +10,13 @@ for a section of one of those kinds. The last question is always `anything`.
 
 Greps: each rule's greps are run here, and each match, with where it is and about ten words either
 side, goes into that rule's question. A rule with no matches is asked without them, or not at all
-when the rule has `grep_hits_only: true`. What a grep runs on depends on the reviewer and the
-grep's `target`:
-  writing  text greps: the section in the review copy (Markdown), `<line>: …`
-  facts    text greps: the section's .tex files, read as the text they print (tex_source.py, with
-           the macro cache tex_cache.py writes), each hit shown in the source as `<file>:<line>: …`;
-           `target: bib`: the .bib files the paper's \\bibliography names, `<file>:<line>: …`
-A grep with nothing to run on (another target, or no main .tex known for the facts reviewer) is
-printed for the reviewer to run.
+when the rule has `grep_hits_only: true`. What a grep runs on depends on the grep's `target`:
+  (none)   the section in the review copy (Markdown), for both reviewers, `<line>: …`
+  bib      the .bib files the paper's \\bibliography names, `<file>:<line>: …`; found from the
+           paper's main .tex: --tex-main, or the one the macro cache (tex_cache.py) was built from
+Reviewers are never handed a grep to run: if any grep of a rule asked of the reviewer has nothing
+to run on (no main .tex known, no .bib named, a target review.py does not read), the review does
+not start and the author is told why.
 
 The paper's own additions live in <project>/.paper-writing/:
   rules/*.yml        a file with the same `id` as a skill rule replaces it; one with no actor blocks
@@ -49,8 +48,6 @@ from expand_includes import render_block  # noqa: E402  (one renderer for the au
 
 INTERVIEW = SKILL / "scripts/agent-interview.py"
 HITS_INTRO = "These passages match this rule's search, which over-catches on purpose."
-TEX_NOTE = ("In .tex files the search ran on the text as it prints (each macro as the text it printed "
-            "in the last build, \"?\" for one not built yet); each hit is shown in the source.")
 ANYTHING = ("Anything else: report any other problem you noticed in the section under review "
             "that no earlier question covered, in the same format.")
 
@@ -73,17 +70,6 @@ def applies(rule, kind):
 
 
 # ---- the text under review, and the passages a rule's greps match in it
-
-class Lines:
-    """Text a reviewer's greps run on: one item per line, (label, text, spans, source, start).
-    `spans` is None when `text` is what the reviewer reads (Markdown, .bib); for a .tex line it maps
-    each character of the rendered `text` to its span in the file, `source` is the line as written
-    and `start` the file offset of that line. `note` is said once in a question with hits here."""
-
-    def __init__(self, items, note=None):
-        self.items = items
-        self.note = note
-
 
 def review_text(review_copy, section):
     """(line number, line) for each line of the text under review, comment and blank lines left out."""
@@ -116,95 +102,31 @@ def snippet(line, m):
     return f"{left} **{m.group(0)}** {right}".strip()
 
 
-def source_snippet(source, spans, start, m):
-    """Like snippet, for a match in rendered .tex text: the matched part shown in the source line."""
-    srcs = spans[m.start():m.end()]
-    s = max(min(a for a, _ in srcs), start) - start
-    e = min(max(b for _, b in srcs) - start, len(source))
-    before, after = source[:s].split(), source[e:].split()
-    left = ("…" if len(before) > CONTEXT_WORDS else "") + " ".join(before[-CONTEXT_WORDS:])
-    right = " ".join(after[:CONTEXT_WORDS]) + ("…" if len(after) > CONTEXT_WORDS else "")
-    return f"{left} **{source[s:e]}** {right}".strip()
-
-
 def hits(rule, sources):
-    """(hits, notes): each match of the rule's greps in the text `sources` has for the grep's target,
-    as `label: …context **match** context…`; all of them (a cap could leave out the ones that
-    matter). `notes` are the notes of the sources that had hits."""
-    out, notes = [], []
+    """Each match of the rule's greps in the text `sources` has for the grep's target, as
+    `label: …context **match** context…`; all of them (a cap could leave out the ones that matter)."""
+    out = []
     for g in rule.get("grep") or []:
         lines = sources.get(g.get("target"))
         if lines is None:
             continue
         rx = regex.compile(g["pattern"], regex.I if "i" in (g.get("flags") or "") else 0)
-        before = len(out)
-        for order, (label, text, spans, source, start) in enumerate(lines.items):
+        for order, (label, text) in enumerate(lines):
             for m in rx.finditer(text):
-                if spans is None:
-                    out.append((order, m.start(), f"{label}: {snippet(text, m)}"))
-                elif m.end() > m.start():
-                    out.append((order, m.start(), f"{label}: {source_snippet(source, spans, start, m)}"))
-        if len(out) > before and lines.note and lines.note not in notes:
-            notes.append(lines.note)
-    return [t for _, _, t in sorted(set(out))], notes
+                out.append((order, m.start(), f"{label}: {snippet(text, m)}"))
+    return [t for _, _, t in sorted(set(out))]
 
 
-def tex_lines(project, section, heading, main):
-    """Lines for the facts reviewer's text greps (the section's .tex, rendered; None when no main
-    .tex is known) and its `bib` greps (the .bib files the paper names)."""
+def bib_lines(project, main):
+    """([(label, line)] of the .bib files the paper's \\bibliography names, or None; why there are none)."""
     from tex_cache import load_sources
-    from tex_source import LatexGroupNode, load_cache, normalize, render, render_nodes_text
+    from tex_source import CACHE, LatexGroupNode, load_cache
 
-    cache = load_cache(project)
-    main = main or cache.get("main")
+    main = main or load_cache(project).get("main")
     if not main or not Path(main).is_file():
-        print("note: no main .tex (give --tex-main, or build the macro cache with tex_cache.py), so "
-              "the facts reviewer's greps are printed for it to run", file=sys.stderr)
-        return {}
+        return None, (f"no main .tex is known, so no .bib file: build the macro cache ({CACHE}, "
+                      "written by scripts/tex_cache.py after the paper's build) or give --tex-main")
     docs, _ = load_sources(str(Path(main).resolve()))
-
-    # the section: its \section to the next one, across the files in reading order
-    heads = []                                   # (doc index, line, title, starred)
-    for i, (_, doc) in enumerate(docs):
-        for call in doc.calls:
-            if call.name == "section" and call.args:
-                starred = bool(call.args[0])
-                title = next((a for a in reversed(call.args) if a), None)
-                text = render_nodes_text(doc, title, cache)[0] if title else ""
-                heads.append((i, doc.line_of(call.pos), text, starred))
-    if section == "all":
-        start, end = (0, 1), (len(docs), 0)
-    else:
-        want = normalize(heading.split(" ", 1)[1] if " " in heading else heading).casefold()
-        pick = [k for k, h in enumerate(heads) if normalize(h[2]).casefold() == want]
-        if not pick and section.isdigit():
-            numbered = [k for k, h in enumerate(heads) if not h[3]]
-            pick = numbered[int(section) - 1:int(section)]
-        if not pick:
-            print(f"note: no \\section matches '{heading}' in the .tex, so the facts reviewer's text "
-                  "greps are printed for it to run", file=sys.stderr)
-            start = None
-        else:
-            k = pick[0]
-            start = heads[k][:2]
-            end = heads[k + 1][:2] if k + 1 < len(heads) else (len(docs), 0)
-    sources = {}
-    if start is not None:
-        items = []
-        for i, (path, doc) in enumerate(docs):
-            if (i, 10 ** 9) < start or (i, 0) >= end:
-                continue
-            rendered = render(doc, cache).lines()
-            source = doc.text.split("\n")
-            rel = Path(path).relative_to(project) if Path(path).is_relative_to(project) else Path(path)
-            for n in range(1, len(source) + 1):
-                if (i, n) < start or (i, n) >= end or n not in rendered:
-                    continue
-                text, spans = rendered[n]
-                if text.strip():
-                    items.append((f"{rel}:{n}", text, spans, source[n - 1], doc.line_starts[n - 1]))
-        sources[None] = Lines(items, TEX_NOTE)
-
     bibs, items = [], []
     for path, doc in docs:
         for call in doc.calls:
@@ -219,44 +141,30 @@ def tex_lines(project, section, heading, main):
         rel = bib.relative_to(project) if bib.is_relative_to(project) else bib
         for n, line in enumerate(bib.read_text(encoding="utf-8").split("\n"), 1):
             if line.strip():
-                items.append((f"{rel}:{n}", line, None, None, 0))
-    if bibs:
-        sources["bib"] = Lines(items)
-    return sources
+                items.append((f"{rel}:{n}", line))
+    if not bibs:
+        return None, f"no \\bibliography in {main} or the files it reads names a .bib file that exists"
+    return items, None
 
 
-def grep_aid(rule):
-    """The rule's greps as shell lines for the reviewer to run, each with the rule's action and hint."""
+def unrunnable(rules, actor, kind, sources):
+    """[(rule id, target)] for every grep of a rule asked of this reviewer that has no text to run on."""
     out = []
-    for g in rule.get("grep") or []:
-        tail = " · ".join(x for x in (g.get("action"), g.get("hint")) if x)
-        target = g.get("target")
-        where = " (the .bib files)" if target == "bib" else f" (run on the {target})" if target else ""
-        flags = "-rn" + ("i" if "i" in (g.get("flags") or "") else "") + "E"
-        flags += " --include='*.bib'" if target == "bib" else ""
-        pat = g["pattern"].replace("'", "'\\''")
-        dashes = " --" if pat.startswith("-") else ""
-        out.append(f"# {rule['id']}{where}" + (f": {tail}" if tail else ""))
-        out.append(f"grep {flags}{dashes} '{pat}'")
+    for r in rules.values():
+        if r.get(actor) and applies(r, kind):
+            out += [(r["id"], g.get("target")) for g in r.get("grep") or [] if g.get("target") not in sources]
     return out
 
 
 def rule_message(rule, actor, sources):
     """The question for one rule, or None when its block says to ask only on grep hits and there are
-    none. `sources`: {grep target: Lines} for the greps run here; the others are printed."""
+    none. `sources`: {grep target: [(label, line)]}; main() has checked every grep has its text."""
     msg = f"Question {rule['id']}:\n\n{render_block(rule, actor).strip()}"
-    if sources is not None:
-        found, notes = hits(rule, sources)
-        if found:
-            msg += "\n\n" + " ".join([HITS_INTRO] + notes) + "\n\n" + "\n".join(found)
-        elif rule.get("grep_hits_only"):
-            return None
-        rest = [g for g in rule.get("grep") or [] if g.get("target") not in sources]
-        lines = grep_aid({**rule, "grep": rest}) if rest else []
-    else:
-        lines = grep_aid(rule)
-    if lines:
-        msg += "\n\nGrep aid:\n```bash\n" + "\n".join(lines) + "\n```"
+    found = hits(rule, sources)
+    if found:
+        msg += "\n\n" + HITS_INTRO + "\n\n" + "\n".join(found)
+    elif rule.get("grep_hits_only"):
+        return None
     return msg
 
 
@@ -298,8 +206,9 @@ def main():
                          "never earlier findings, decisions or other author notes")
     ap.add_argument("--review-copy", default="build/markdown/main.md",
                     help="the compiled article, relative to --project (default: %(default)s)")
-    ap.add_argument("--tex-main", help="the paper's main .tex, for the facts reviewer's greps "
-                                       "(default: the one the macro cache was built from)")
+    ap.add_argument("--tex-main", help="the paper's main .tex, to find the .bib files for the facts "
+                                       "reviewer's `target: bib` greps (default: the one the macro "
+                                       "cache was built from)")
     ap.add_argument("--report", help="report file (default: a new file in notes/review-reports/)")
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--effort", default="high")
@@ -339,13 +248,26 @@ def main():
         if kind != "all" and kind not in named:
             print(f"note: no rule names the kind '{kind}', so only the rules for every section are asked. "
                   f"Kinds the rules name: {', '.join(named)}.", file=sys.stderr)
-        if actor == "writing":
-            sources = {None: Lines([(str(n), line, None, None, 0)
-                                    for n, line in review_text(review_copy, a.section)])}
-        elif actor == "facts":
-            sources = tex_lines(project, a.section, heading, a.tex_main)
-        else:
-            sources = None
+        # text greps run on the section in the review copy for every reviewer
+        sources = {None: [(str(n), line) for n, line in review_text(review_copy, a.section)]}
+        problems = {}
+        if actor == "facts":
+            bib, why = bib_lines(project, a.tex_main)
+            if bib is None:
+                problems["bib"] = why
+            else:
+                sources["bib"] = bib
+        # every grep runs here; a reviewer is never handed one to run, so stop instead
+        missing = unrunnable(rules, actor, kind, sources)
+        if missing:
+            lines = []
+            for target in dict.fromkeys(t for _, t in missing):
+                ids = ", ".join(sorted({i for i, t in missing if t == target}))
+                what = "text greps" if target is None else f"`target: {target}` greps"
+                why = problems.get(target) or f"review.py has no text for this target for the {actor} reviewer"
+                lines.append(f"- {what} of {ids}: {why}")
+            sys.exit(f"Not started: these greps of rules asked of the {actor} reviewer cannot run.\n"
+                     + "\n".join(lines))
         msgs = questions(rules, actor, kind, sources)
 
     if a.dry_run:
