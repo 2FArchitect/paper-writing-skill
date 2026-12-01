@@ -2,6 +2,87 @@
 
 All notable changes to the paper-writing skill.
 
+## [Unreleased] — 2026-12-01 — The facts reviewer's text greps run on the review copy
+
+- `scripts/review.py`: the facts reviewer's text greps (no `target`) run on the section in the
+  review copy, as the writing reviewer's do, with hits as `<line>: …`; the `.tex` is no longer read
+  for them (the macro cache, `\section` matching and source-mapped hits are gone from `review.py`;
+  the post-edit hook still reads the `.tex` that way). The main `.tex` (`--tex-main`, or the one the
+  macro cache was built from) is now used only to find the `.bib` files for `target: bib` greps.
+- `rules/SCHEMA.md`: documents the `grep` entry's fields, and `target` (none, `bib`,
+  `compile-log`): what each runs on and which script runs it. `CLAUDE.md`: says so.
+- `scripts/prebuild.sh` and `scripts/postbuild.sh`: a paper's build script calls the first before
+  it builds and the second after, with `--main`, `--build-dir`, `--pdf` and `--lualatex`, so the
+  plugin's build steps change without changing each paper's build. The post-build writes the
+  macro cache (`tex_cache.py`); the pre-build does nothing yet. `USAGE.md` says to call them.
+- `hooks/bash-guard/allowlist.json`: `lualatex` is on the read-only list (blocked with
+  `-shell-escape` or `--enable-write18`), so `scripts/tex_cache.py`'s probe build, which runs it in
+  the paper's source folder, is no longer blocked. Two tests that used `lualatex` as an unlisted
+  program use `latexmk`; three new tests cover `lualatex`.
+
+## [Unreleased] — 2026-11-30 — Reviewers are never handed a grep to run
+
+- `scripts/review.py`: the "Grep aid" block (`grep_aid`, a bash block of the greps the script did
+  not run itself, for the reviewer to run) is removed. Before a review starts, every grep of every
+  rule asked of the reviewer is checked to have text to run on; if one has none, the review does
+  not start and the author is told which rules and why (for the facts reviewer: no main `.tex`
+  known, i.e. no macro cache and no `--tex-main`; no `.bib` named; no `\section` matching the
+  heading). With `--tex-main` and no cache, the facts reviewer's greps run with every macro read as
+  "?", and a note says so. The writing reviewer's questions are unchanged.
+- `rules/SCHEMA.md`: says so.
+
+## [Unreleased] — 2026-11-30 — The facts reviewer's greps run in review.py
+
+- `scripts/review.py` runs the facts reviewer's greps itself, as it does the writing reviewer's:
+  text greps on the section's `.tex` files read as they print (`tex_source.py` with the macro
+  cache; the section is found by its `\section` title, from its `\section` to the next), each hit
+  shown in the source as `<file>:<line>: …`; `target: bib` greps (S32's) on the `.bib` files the
+  paper's `\bibliography` names. Its questions no longer carry a "Grep aid" block to run, except
+  for a grep with nothing to run on (no main `.tex` known: `--tex-main`, default the one the cache
+  was built from). The writing reviewer's questions are unchanged.
+- `scripts/tex_source.py`: `CACHE` and `load_cache`, shared by `review.py` and the hook.
+- `rules/SCHEMA.md`, `CLAUDE.md`: say which text each reviewer's greps run on.
+
+## [Unreleased] — 2026-11-30 — Mechanical greps after every .tex edit, on the text a reader sees
+
+- `hooks/mechanical_check.py` (PostToolUse, Write|Edit|MultiEdit; registered in `hooks/hooks.json`):
+  in /paper-writing sessions, after each edit of a `.tex` file in the project, runs the text greps
+  of every rule with an `author` block (skill and project rules, loaded as `review.py` loads them)
+  on the lines the edit changed (the whole file for Write) and returns the hits as context for the
+  agent: `ID: title`, the grep's hint, then `- <line>: <the .tex line, the match in **bold**>`, or
+  a line saying the checks pass. It never blocks an edit. Rules limited to section kinds are left
+  out until something declares a file's kind (`section_kind`).
+- `scripts/tex_source.py`: parses a `.tex` file with pylatexenc and renders it as the text a reader
+  sees, every character mapped back to its source span, so the greps run on prose and each hit is
+  shown on the `.tex` line. A macro call reads as its macro's template, else as the text the last
+  probe build saw it print, else as `?`.
+- `scripts/tex_cache.py` and `scripts/texprobe/` (`pwprobe.sty`, `pwprobe.lua`): one extra LuaLaTeX
+  run after the paper's build, reusing its `.aux` and `.bbl`, records what every macro call printed
+  and writes `<build dir>/tex-printed.json`. The paper's files are not changed: markers are inserted
+  into the lines as TeX reads them, a LuaTeX attribute carries each call's id, and the text is read
+  from each shipped page. `--compare-pdf` checks that the probe build's text equals the paper's PDF.
+  It starts from the macros the last cache had to leave unwrapped, so a build normally costs one
+  LuaLaTeX run (`--fresh` tries them all again). LuaLaTeX only.
+- `README.md`, `USAGE.md`, `CLAUDE.md`: the install line adds `pylatexenc`.
+- The author no longer runs the text greps by hand: `gate_mechanical.md` loses Part C (the
+  generated bash block, `@@grep-script`) and its "report the grep counts" lines and says the
+  greps run after every edit; `rules/SK6` (items 0 and 6, Process step a), `rules/SK3`,
+  `loop_mode.md` (step 3a, the ledger's grep counts), `review_process.md` ("Before a pass" step 1,
+  the ledger line) and `rules/SCHEMA.md`'s `grep` comment say the same. `USAGE.md` drops the
+  `sections/*.tex` layout note and says how the cache is made. The artifact gate's compile-log
+  greps (A1–A4) are unchanged: the hook does not read the log. `expand_includes.py` still renders
+  `@@grep-script`; no file uses it now.
+
+## [Unreleased] — 2026-11-30 — Rule patterns compiled with the regex package
+
+- `scripts/review.py` (the writing reviewer's auto-grep) and `scripts/check_rules.py` compile rule
+  patterns with the `regex` package instead of `re`. `regex` accepts POSIX classes such as
+  `[[:alnum:]]`, which `re` reads as a literal set (it warns "Possible nested set" and matches
+  nothing intended), so patterns written for grep can be used as written. Its default mode is
+  compatible with `re`; the current patterns use no syntax the two read differently, and
+  `check_rules.py` and `review.py --dry-run` give the same output with either.
+- `README.md`, `USAGE.md`, `CLAUDE.md`: the install line adds `regex` to `pyyaml`.
+
 ## [Unreleased] — 2026-11-29 — Red-team protocol removed; reference fixes from the fork audit
 
 - `red_team_protocol.md`, `rules/RT1-reviewer-instructions.md`, `rules/SK19-independent-review-step.md`

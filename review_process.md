@@ -23,8 +23,9 @@ The skill's protocol expects a reviewer spawned with a prompt. Here:
 
 ### Before a pass
 
-1. Check the text yourself: run `gate_mechanical.md` Part C and fix every unjustified hit, then read
-   the section against the author's recurring errors. The recurring errors
+1. Check the text yourself: fix every unjustified hit the mechanical check reported after your
+   edits (it runs on its own after each `.tex` edit), then read the section against the author's
+   recurring errors. The recurring errors
    are: widening the user's narrow statement into a broad rule; claiming beyond the evidence
    (unscoped absence claims, one view as "disputed", a pattern stated as "for each"), judged by what
    a fresh reader will conclude; facts or assumptions not from a file, including numbers, defaults,
@@ -131,7 +132,7 @@ same paragraph is checked against the decision instead of re-argued. A finding a
 section's claim goes in that section's log.
 
 After each round, update the section's row in `notes/AUDIT_LEDGER.md` as the skill's `loop_mode.md`
-requires: status PENDING, FINDINGS(n) or CLEAN, the grep counts, the last findings, and the rule IDs
+requires: status PENDING, FINDINGS(n) or CLEAN, the last findings, and the rule IDs
 each fix addressed. CLEAN needs the closure reviewer's sign-off, not yours. The ledger is what a
 later session reads to see where every section stands.
 

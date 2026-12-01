@@ -1,0 +1,31 @@
+% pwprobe: records what each macro call in a paper's source prints. Loaded by scripts/tex_cache.py
+% before the paper's main file (lualatex '\RequirePackage{pwprobe}\input{main}'); the paper's
+% files are not changed. LuaLaTeX only.
+%
+% tex_cache.py parses the sources and gives every macro call an id. pwprobe.lua inserts
+% \pwB{<id>} before each call and \pwE{<id>} after it into the lines TeX reads, sets a LuaTeX
+% attribute to the id in between, and records which characters of each shipped page carry which
+% id. Attributes add no nodes, so the typeset result is the same. A call that never ran (a branch
+% not taken, figure alt text) has no record.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pwprobe}[2026/11/30 paper-writing macro probe]
+\directlua{pwprobe = dofile(os.getenv("PWPROBE_LUA"))}
+% Protected, so a marker runs only where it is typeset, not where a macro expands an argument to
+% test it (natbib does so with a citation's note). Where a marker is not allowed (before
+% \multicolumn in a cell, between a table row's end and \bottomrule), LuaLaTeX stops with an
+% error; tex_cache.py then leaves that macro unwrapped and runs the probe again.
+\protected\def\pwB#1{\directlua{pwprobe.b(#1)}}
+\protected\def\pwE#1{\directlua{pwprobe.e(#1)}}
+% Markers that reach a PDF string (bookmarks, alt text) print nothing there.
+\AtBeginDocument{%
+  \ifdefined\pdfstringdefDisableCommands
+    \pdfstringdefDisableCommands{\let\pwB\@gobble\let\pwE\@gobble}%
+  \fi}
+\ExplSyntaxOn
+\cs_if_exist:NT \text_declare_purify_equivalent:Nn
+  {
+    \text_declare_purify_equivalent:Nn \pwB { \use_none:n }
+    \text_declare_purify_equivalent:Nn \pwE { \use_none:n }
+  }
+\ExplSyntaxOff
+\endinput

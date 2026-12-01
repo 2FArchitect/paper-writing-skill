@@ -53,7 +53,7 @@
 {"cmd": "if grep -q x paper/source/main.tex; then sed -i s/a/b/ paper/source/main.tex; fi", "expect": "block"}
 {"cmd": "node -e \"require('fs').writeFileSync('paper/source/a.tex','x')\"", "expect": "block", "note": "other interpreter naming protected path"}
 {"cmd": "node -e \"console.log(1)\"", "expect": "allow"}
-{"cmd": "lualatex paper/source/main.tex", "expect": "block", "note": "not on read-only list"}
+{"cmd": "latexmk paper/source/main.tex", "expect": "block", "note": "not on read-only list"}
 {"cmd": "rm -f /tmp/x.txt; grep -c y paper/source/main.tex", "expect": "allow"}
 {"cmd": "sed -n 1,5p $(ls paper/source/*.tex)", "expect": "allow"}
 {"cmd": "sed -i s/a/b/ $(ls paper/source/*.tex)", "expect": "block"}
@@ -80,7 +80,7 @@
 {"cmd": "for f in $(ls paper/source/*.tex); do sed -i s/a/b/ $f; done", "expect": "block", "note": "loop over command output listing protected files"}
 {"cmd": "./tools/x rfc 2>&1 | head -1 | grep -o 'file=[^ ]*'", "expect": "allow", "note": "text after = with a glob is not a path"}
 {"cmd": "S=/tmp/s; for d in new old; do rm -rf $S/$d/data/x; done", "expect": "allow", "note": "a copy elsewhere ending in data/ is not the project's data/"}
-{"cmd": "python3 -c \"open('./paper/source/a.tex','w')\" && lualatex ./paper/source/main.tex", "expect": "block", "note": "./ prefix still names the path"}
+{"cmd": "python3 -c \"open('./paper/source/a.tex','w')\" && latexmk ./paper/source/main.tex", "expect": "block", "note": "./ prefix still names the path"}
 {"cmd": "sort -u data/x.csv | uniq -c > /tmp/o", "expect": "allow"}
 {"cmd": "uniq data/x.csv paper/source/y.txt", "expect": "block", "note": "uniq writes its 2nd operand"}
 {"cmd": "cp /tmp/a.tex paper/source/a.tex -S .bak", "expect": "block", "note": "option after the operands; its value is not the destination"}
@@ -94,3 +94,6 @@
 {"cmd": "awk 'NR>=s && NR<s+15 {print NR\": \"$0} NR>=s && /^x/' paper/source/a.tex", "expect": "allow", "note": "comparison after a print is not an output redirect"}
 {"cmd": "awk '{print $0 > \"paper/source/out.tex\"}' paper/source/a.tex", "expect": "block", "note": "awk print redirect"}
 {"cmd": "awk '{print $0 | \"sort\"}' paper/source/a.tex", "expect": "block", "note": "awk print to a pipe"}
+{"cmd": "cd paper/source && lualatex -interaction=nonstopmode -output-directory=/tmp/x main.tex", "expect": "allow", "note": "lualatex in a protected folder (tex_cache.py's probe build)"}
+{"cmd": "cd paper/source && lualatex -shell-escape main.tex", "expect": "block", "note": "lualatex with shell escape"}
+{"cmd": "cd paper/source && lualatex --enable-write18 main.tex", "expect": "block", "note": "lualatex with write18"}

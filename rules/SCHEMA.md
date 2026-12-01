@@ -21,8 +21,9 @@ merged: [CE4]              # IDs whose text now lives in this file (so old findi
 source:                    # file:line of every sentence used
   - rules/M5-banned-adjectives.md
 exceptions: []             # the rule's own exception clauses; a property of the rule, shared by every actor
-grep:                      # shared tool; the author runs it in the audit, the writing reviewer as question M
+grep:                      # shared tool; where each grep runs: `target` under "How the fields are used"
   - {pattern: '...', flags: i, action: replace, hint: '...'}
+  - {pattern: '...', target: bib, action: inspect, hint: '...'}   # target: what the grep runs on; none = the prose
 grep_hits_only: true       # reviewers are asked this rule only when its greps match the text under review
 notes:                     # things noticed, not changed
 
@@ -67,8 +68,8 @@ git history. `scripts/check_rules.py` validates every file (run it after editing
 
 - `text` / `questions` is what the actor reads or is asked. `why`, `exceptions` and `examples` are
   kept as fields rather than folded into the text because each has a second use: `why` can be
-  checked for presence (every rule should have one) and dropped from a compact view; `exceptions`
-  is printed by the grep script beside each hit; `examples` double as tests for `grep` (every `bad`
+  checked for presence (every rule should have one) and dropped from a compact view; 
+  `examples` double as tests for `grep` (every `bad`
   example must match, no `good` example may). The renderer composes them into prose for the actor:
   text, then the why, then exceptions, then examples.
 - A rule applies to a section kind for every actor, so `applies` is top level. Two actors with
@@ -78,9 +79,26 @@ git history. `scripts/check_rules.py` validates every file (run it after editing
   is the only place that decides membership and order.
 - The reviewers' questions are not in the mode files: `scripts/review.py` asks each reviewer every rule
   that has its actor block (`facts`, `writing`), filtered by `applies.sections`, one rule per question.
-  For the writing reviewer `review.py` runs the rule's
-  text greps on the text under review and puts each match (line number, about ten words either side) in the question; with no matches the
-  rule is asked without them, or skipped when the rule has `grep_hits_only: true`.
+  `review.py` runs the rule's greps itself (on the text `target` names, below) and puts each match
+  (where it is, about ten words either side) in the question. With no matches the rule is asked
+  without them, or skipped when the rule has `grep_hits_only: true`. Reviewers never run greps
+  themselves: if a grep has nothing to run on, the review does not start and `review.py` says why.
+- A `grep` entry has `pattern` (compiled with the `regex` package), `flags` (`i`: ignore case),
+  `action` and `hint` (the rule's verb and the fix: the post-edit hook shows the `hint`, or the
+  `action` when there is no hint, with its hits, and `@@grep-script` shows both; reviewers' questions
+  show neither), and `target`, the text the grep runs on:
+  - no `target`: a text grep, on the paper's prose. `hooks/mechanical_check.py` runs it on the
+    author's changed `.tex` lines after each edit, read as they print (rules with an `author` block);
+    `review.py` runs it on the section in the review copy (Markdown) for each reviewer whose block
+    the rule has. `@@grep-script` lists only these greps.
+  - `bib`: the `.bib` files the paper's `\bibliography` names (S32). `review.py` runs it for the facts
+    reviewer, finding the `.bib` files from the main `.tex` (`--tex-main`, or the one the macro cache
+    was built from); the post-edit hook does not run it.
+  - `compile-log`: the LaTeX build log (A1–A4). No script runs it: these rules have only `author`
+    blocks, whose text gives the grep to run on the log (`author_profile/gate_artifact.md` Part A).
+
+  The hook skips a grep with any other `target`, and `review.py` does not start a review that asks
+  a rule with one. `check_rules.py` checks that `target` is a known key, not its value.
 - A project can override a rule: `<project>/.paper-writing/rules/<ID>-*.yml` with the same `id`
   replaces the skill's file for that project (`scripts/review.py` reads them; the install-time mode files do not). A project file with no actor blocks switches the rule
   off. Project-only rules use the same format.

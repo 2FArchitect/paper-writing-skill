@@ -17,7 +17,7 @@ Maintain `notes/AUDIT_LEDGER.md` in the paper directory: one row per section, on
 | Section | Mechanical (gate_mechanical) | Semantic (gate_semantic, every S item) | Independent red-team | Status |
 |---------|---------------------------|---------------------------------|----------------------|--------|
 
-Statuses: `PENDING` / `FINDINGS(n)` / `CLEAN`. Record, per section, the pasted grep counts and the last
+Statuses: `PENDING` / `FINDINGS(n)` / `CLEAN`. Record, per section, the last
 red-team findings — and **cite the exact rule ID for every fix** (`M#` / `S#`), so the ledger shows
 which rule each iteration addressed (e.g. `§3.2: fixed 2× M11 passive, 1× M12 wordiness, 1× S13
 gloss pile-up`). The rule ID is the provenance. This ledger IS the loop's memory — read it fresh at
@@ -29,7 +29,8 @@ the start of every iteration.
 2. Select the next unit of work: the highest-priority section not yet `CLEAN` through all three gates
    (respect any user scope).
 3. Run the three gates, plus the craft check (c), on that section (see `review_process.md`):
-   a. MECHANICAL — run ALL `author_profile/gate_mechanical.md` Part C greps; paste the counts.
+   a. MECHANICAL — fix or justify every hit the mechanical check reports after your edits (it runs
+      the `author_profile/gate_mechanical.md` greps on its own on every changed `.tex` line).
    b. SEMANTIC — apply every S-numbered item in `author_profile/gate_semantic.md`: accessibility, coherence,
       consistency, rigor, honest positioning, figures.
    c. CRAFT — check the changed prose against `author_profile/craft_reference.md` (the register's
@@ -37,7 +38,7 @@ the start of every iteration.
    d. INDEPENDENT REVIEW — run the reviewers as `review_process.md` says ("Launch a pass"); they return findings.
 4. Handle every finding as `review_process.md` says ("Handle the findings").
 5. Re-run the gates on the fixed text. Zero surviving findings → mark the section `CLEAN`; else `FINDINGS(n)`.
-6. Update `notes/AUDIT_LEDGER.md` (grep counts, **rule IDs fixed** (`M#`/`S#`), findings, status).
+6. Update `notes/AUDIT_LEDGER.md` (**rule IDs fixed** (`M#`/`S#`), findings, status).
    Rebuild the PDF if a section changed.
 7. Emit a one-line iteration summary (section, rule IDs fixed, findings count, status).
 

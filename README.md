@@ -20,7 +20,7 @@ field (see [Customize](#customize-for-your-field)).
 ```bash
 git clone https://github.com/SNL-UCSB/paper-writing-skill.git
 claude plugin install paper-writing --marketplace "$PWD"   # the clone is the plugin's marketplace
-python3 -m pip install --user pyyaml                       # if PyYAML is not installed yet
+python3 -m pip install --user pyyaml regex pylatexenc      # if any of them is not installed yet
 ```
 
 The skill installs as a Claude Code plugin with your clone as its marketplace, so Claude Code reads

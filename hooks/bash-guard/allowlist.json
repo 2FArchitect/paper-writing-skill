@@ -27,6 +27,7 @@
       "^(worktree|filter-branch|filter-repo|update-index|read-tree|checkout-index)$",
       "^--output"
     ],
+    "lualatex": ["^--?(shell-escape|enable-write18)$"],
     "tee": {"except": [], "write_operands": "all"},
     "uniq": {"except": [], "write_operands": "all"},
     "cp": {"except": ["^-[A-Za-z]*[lst]", "^--(link|symbolic-link|target-directory)"],

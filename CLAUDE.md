@@ -12,7 +12,7 @@ A Claude Code **skill** (invoked via `/paper-writing`) that encodes the writing 
 claude plugin install paper-writing --marketplace /path/to/this/repo
 ```
 
-This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML (`python3 -m pip install --user pyyaml`). Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
+This installs the repo as a Claude Code plugin (`.claude-plugin/plugin.json`), with the repo as its own local marketplace (`.claude-plugin/marketplace.json`). The scripts need PyYAML, regex and pylatexenc (`python3 -m pip install --user pyyaml regex pylatexenc`); rule patterns are compiled with `regex`, not `re`, and LaTeX is parsed with pylatexenc, never with a regex. Claude Code reads a local-marketplace plugin in place, so edits here take effect at the next session start or after `/reload-plugins`. To try changes without installing: `claude --plugin-dir <this repo>`.
 
 The plugin supplies the skill (root `SKILL.md`), the agents (`agents/`) and the hooks (`hooks/hooks.json` for every session; `SKILL.md`'s frontmatter hooks once `/paper-writing` is invoked).
 
@@ -26,14 +26,14 @@ The plugin supplies the skill (root `SKILL.md`), the agents (`agents/`) and the 
 
 **rules/** holds one YAML file per rule (`rules/SCHEMA.md`): the rule's text per actor (`author`, `writing`, `facts`, …), why, examples, exceptions and greps. `scripts/expand_includes.py` renders them into the mode files and the `author_profile/` parents when the skill loads (`scripts/expanded_view.py`, run by `scripts/mode_files.sh`, writes the expanded copy Claude reads into the plugin's data folder); `scripts/check_rules.py` validates them. Edit the YAML, not the rendered files.
 
-**agents/** holds the two reviewer agents and **scripts/review.py** (with `scripts/agent-interview.py`) runs them, one rule per question; `review_process.md` (printed into SKILL.md by its last `!` line) is how the author runs a review. The plugin supplies the agents (`paper-writing:<name>`; `--agent <name>` finds them); `review.py` sends a paper's `.paper-writing/agents/<actor>.md` in the reviewer's opening message when it exists, and runs the writing reviewer's greps itself.
+**agents/** holds the two reviewer agents and **scripts/review.py** (with `scripts/agent-interview.py`) runs them, one rule per question; `review_process.md` (printed into SKILL.md by its last `!` line) is how the author runs a review. The plugin supplies the agents (`paper-writing:<name>`; `--agent <name>` finds them); `review.py` sends a paper's `.paper-writing/agents/<actor>.md` in the reviewer's opening message when it exists, and runs the reviewers' greps itself (text greps on the review copy for both reviewers; the facts reviewer's `target: bib` greps on the `.bib`).
 
 **author_profile/** contains the editorial rules (source of truth for all style enforcement). The
 style layer is organized into three files by mechanism — one mechanical gate, one semantic gate,
 one positive craft reference:
 - `editorial_principles.md` — 14 cross-paper principles with evidence from forensic revision analysis
 - `craft_reference.md` — how to write (the positive layer): sentence-level style (~21-word mean, claim-first, active voice, named-over-vague) and three registers (base/terse, conceptual/position, warm/narrative)
-- `gate_mechanical.md` — the single greppable style gate (M1–M18): em-dashes, antithesis, intensifiers, banned/pompous/fancy words, passive voice, wordiness, term-drift — one grep script
+- `gate_mechanical.md` — the single greppable style gate (M1–M18): em-dashes, antithesis, intensifiers, banned/pompous/fancy words, passive voice, wordiness, term-drift; its greps run after every `.tex` edit (`hooks/mechanical_check.py`)
 - `gate_semantic.md` — the single reader-judgment gate (every S-numbered item): define-before-use, followability, coherence/consistency, rigor/grounding, honest positioning, figures, closure gate
 - `compression_patterns.md` — 7 compression operations with before/after examples
 - `rhetorical_moves.md` — cross-section move sequences
