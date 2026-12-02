@@ -14,7 +14,10 @@ author:
   text: |
     **Rule**: After drafting any section, scan for technical claims (failure modes, properties of algorithms, known limitations of baselines). Each must have either a citation or an explicit cross-reference to the section where the citation lives.
   why: |
-    Every technical claim in a paper must be grounded with a citation or an explicit cross-reference. When section N references content that was established with citations in section M, it must either carry forward the relevant `\cite{}` commands or use an explicit forward/backward reference (`\S\ref{}`). Uncited technical claims — no matter how well-established — read as unsupported assertions to reviewers.
+    Every technical claim in a paper must be grounded with a citation or an explicit cross-reference. When section N references content that was established with citations in section M, it must either carry forward the relevant `\cite{}` commands or use an explicit forward/backward reference (`\S\ref{}`). Uncited technical claims read as unsupported assertions to reviewers, unless you can prove they are
+    widely established and known in the field the paper is in.
 
     **Common violation**: A design section restates failure modes or properties described in the background section but drops all the citations that supported those claims. The result looks like the authors are asserting without evidence.
+
+    **Widely established claim**: Microchips are made by building up layers of interconnected patterns on a silicon wafer. (does not need a citation)
   examples: {good: [], bad: []}

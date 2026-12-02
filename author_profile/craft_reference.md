@@ -186,6 +186,6 @@ brought along, not a committee addressed.
 
 **Held constant in EVERY register** (never relaxed): claim-first structure, active voice, the
 em-dash ban, no filler adjectives, named-over-vague, no passive voice, and — above all — measured
-results are asserted plainly, never hedged. Only sentence length, hedging of *rationale*, heading
-style, and pronoun set flex between registers. Default to the base register unless the paper's job
-clearly calls for another.
+results are asserted plainly, never hedged. Sentence length, hedging of *rationale*, heading style, 
+and pronoun set flex between registers. Default to the base register unless the paper's job clearly 
+calls for another.

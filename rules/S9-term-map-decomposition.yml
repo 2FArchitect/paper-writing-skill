@@ -15,7 +15,8 @@ notes: |
 author:
   text: |
     **Term-map** (a glossary in `project_context.md`): every load-bearing concept and its ONE
-    canonical name, plus key numbers as macros. Pull names FROM the term-map when drafting, never
+    canonical name, plus each key number's `\val{}` macro name (the value comes from the script
+    that computes it). Pull names FROM the term-map when drafting, never
     from memory or a half-recalled sibling section.
   why:
   examples: {good: [], bad: []}
