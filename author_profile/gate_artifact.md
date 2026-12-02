@@ -1,4 +1,4 @@
-# Artifact Gate — compile, render, and inspect the PDF
+# Artifact Gate: compile, render, and inspect the PDF
 
 > The Mechanical Gate and the Semantic Gate audit the **source**. A paper is
 > source **plus a rendered artifact**, and figures, tables, and page layout ship in the artifact,
@@ -14,7 +14,7 @@ counts and paste or describe the Part B rendered evidence; a mental pass is not 
 
 ---
 
-## Part A — Log gate (grep the compile log, fix every hit)
+## Part A: Log gate (grep the compile log, fix every hit)
 
 Compile the paper with its own build, then grep its compile log. Each rule states the ban and the fix.
 
@@ -28,7 +28,7 @@ Compile the paper with its own build, then grep its compile log. Each rule state
 
 ---
 
-## Part B — Render gate (look at the page)
+## Part B: Render gate (look at the page)
 
 Render every changed page to an image and inspect it. These
 are the checks a regex cannot make.

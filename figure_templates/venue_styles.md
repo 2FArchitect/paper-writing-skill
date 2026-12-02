@@ -21,12 +21,12 @@ Architecture overview figures almost always span full width (double column). Pip
   - USENIX: Times / Linux Libertine
   - ACM: Times New Roman
   - IEEE: Times New Roman
-- **Sans-serif** (Helvetica, CMSans) is acceptable for diagram labels and annotations — it improves readability inside boxes and along arrows.
+- **Sans-serif** (Helvetica, CMSans) is acceptable for diagram labels and annotations; it improves readability inside boxes and along arrows.
 - **Bold** only for the figure's title element or the component representing the paper's key contribution.
 
 ## Color Palette
 
-Use the **Paul Tol "bright" palette** — colorblind-safe and print-friendly:
+Use the **Paul Tol "bright" palette**, colorblind-safe and print-friendly:
 
 | Name | Hex | Use |
 |------|-----|-----|
@@ -100,7 +100,7 @@ STYLING REQUIREMENTS (non-negotiable):
 - Solid lines for data flow arrows (0.75pt), dashed for control flow (0.5pt)
 - No gradients, no drop shadows, no 3D effects, no decorative elements
 - No clip art, no stock imagery, no photorealistic elements
-- Every visual element must encode information — nothing purely decorative
+- Every visual element must encode information; nothing purely decorative
 - Rounded corners on component boxes (3pt radius)
 - Filled arrowheads on all directional arrows
 - Group related components with dashed boundary boxes and phase/stage labels
@@ -110,7 +110,7 @@ STYLING REQUIREMENTS (non-negotiable):
 ## Print Safety Checklist
 
 Before finalizing any figure, verify:
-1. Readable in grayscale (not just color) — shapes and labels distinguish components, not only color
+1. Readable in grayscale (not just color): shapes and labels distinguish components, not only color
 2. Text legible at 50% zoom (simulates print at column width)
 3. No thin hairlines that may vanish in print (minimum 0.5pt)
 4. White background (no transparency issues in PDF embedding)

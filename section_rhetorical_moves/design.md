@@ -10,7 +10,7 @@ The design section answers "How should the reader think about this system?" befo
 
 **Function**: Present the user-facing mental model before any implementation detail.
 
-**How to do it**: Open with what users reason about, not what the system computes. Name the core abstraction — this is the intellectual contribution. The implementation is the engineering contribution.
+**How to do it**: Open with what users reason about, not what the system computes. Name the core abstraction: this is the intellectual contribution. The implementation is the engineering contribution.
 
 **Test**: Does the section open with the system's core abstraction (named, defined)?
 
@@ -62,7 +62,7 @@ The design section answers "How should the reader think about this system?" befo
 
 2. **Formal math replacing intuition**: Dense mathematical formulation without a pipeline narrative. The math should survive but be subordinated to the flow.
 
-3. **Missing the "why"**: Presenting "Abstract X / Concrete X" — the WHAT without the WHY. Add the justification: "Why does the simple approach fail?"
+3. **Missing the "why"**: Presenting "Abstract X / Concrete X": the WHAT without the WHY. Add the justification: "Why does the simple approach fail?"
 
 ---
 
@@ -70,8 +70,8 @@ The design section answers "How should the reader think about this system?" befo
 
 For each subsection, check which level the heading achieves:
 
-- **WHAT** (minimum): "System Architecture" — names the topic
-- **WHY** (better): "Why do linear approaches fail?" — argues for the design
-- **SO-WHAT** (best): "Partial failure as a first-order requirement" — states the implication
+- **WHAT** (minimum): "System Architecture", names the topic
+- **WHY** (better): "Why do linear approaches fail?", argues for the design
+- **SO-WHAT** (best): "Partial failure as a first-order requirement", states the implication
 
 Target: SO-WHAT headings for all subsections.

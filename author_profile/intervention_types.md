@@ -8,7 +8,7 @@ This document classifies the 7 types of editorial interventions an advisor typic
 
 ## Type 1: Framing Intervention
 
-**What it is**: Changing the paper's top-level narrative — what the paper claims to be "about."
+**What it is**: Changing the paper's top-level narrative: what the paper claims to be "about."
 
 **When it fires**: When the draft's framing doesn't match the actual contribution, or is too broad/narrow for the target venue.
 
@@ -20,7 +20,7 @@ This document classifies the 7 types of editorial interventions an advisor typic
 
 ## Type 2: Structural Rewrite
 
-**What it is**: Reorganizing sections — splitting, merging, renaming, reordering — without necessarily changing content substance.
+**What it is**: Reorganizing sections (splitting, merging, renaming, reordering) without necessarily changing content substance.
 
 **When it fires**: When the section structure reflects how the author THOUGHT about the work rather than how the reader needs to RECEIVE it.
 
@@ -60,7 +60,7 @@ This document classifies the 7 types of editorial interventions an advisor typic
 
 ## Type 6: Contribution Reframing
 
-**What it is**: Changing how the contribution list is expressed — from process descriptions to claim-first statements.
+**What it is**: Changing how the contribution list is expressed: from process descriptions to claim-first statements.
 
 **When it fires**: When contributions read like a task list rather than claims the paper defends.
 
@@ -82,8 +82,8 @@ This document classifies the 7 types of editorial interventions an advisor typic
 
 In practice, these interventions are applied in two passes:
 
-**Pass 1 (structural)**: Types 1, 2, 3, 5, 6 — simultaneously during a major rewrite.
+**Pass 1 (structural)**: Types 1, 2, 3, 5, 6, simultaneously during a major rewrite.
 
-**Pass 2 (polish)**: Types 4, 7, + compression — during the final editing pass.
+**Pass 2 (polish)**: Types 4, 7, + compression, during the final editing pass.
 
 When simulating advisor feedback, apply the highest-priority type first (framing > structure > terminology), then move to pass 2.

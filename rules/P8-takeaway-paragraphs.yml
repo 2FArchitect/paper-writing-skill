@@ -14,10 +14,10 @@ author:
   text: |
     After every experiment or group of related experiments, insert a Takeaway paragraph that states
     the IMPLICATION, not just the result. **Rule**: Every experiment cluster ends with a Takeaway
-    paragraph. It should be interpretable without reading the detailed results — it is the
+    paragraph. It should be interpretable without reading the detailed results; it is the
     skim-reader's entry point.
   why: |
-    The Takeaway compresses results into interpretation — it tells the reader the PATTERN, not the
+    The Takeaway compresses results into interpretation: it tells the reader the PATTERN, not the
     NUMBERS.
   examples:
     good: ['Takeaway. Our system outperforms all baselines, with the largest margins in challenging conditions.']

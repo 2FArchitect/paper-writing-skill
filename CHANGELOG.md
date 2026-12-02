@@ -2,7 +2,7 @@
 
 All notable changes to the paper-writing skill.
 
-## [Unreleased] — 2026-12-01 — The facts reviewer's text greps run on the review copy
+## [Unreleased] - 2026-12-01 - The facts reviewer's text greps run on the review copy
 
 - `scripts/review.py`: the facts reviewer's text greps (no `target`) run on the section in the
   review copy, as the writing reviewer's do, with hits as `<line>: …`; the `.tex` is no longer read
@@ -20,7 +20,7 @@ All notable changes to the paper-writing skill.
   the paper's source folder, is no longer blocked. Two tests that used `lualatex` as an unlisted
   program use `latexmk`; three new tests cover `lualatex`.
 
-## [Unreleased] — 2026-11-30 — Reviewers are never handed a grep to run
+## [Unreleased] - 2026-11-30 - Reviewers are never handed a grep to run
 
 - `scripts/review.py`: the "Grep aid" block (`grep_aid`, a bash block of the greps the script did
   not run itself, for the reviewer to run) is removed. Before a review starts, every grep of every
@@ -31,7 +31,7 @@ All notable changes to the paper-writing skill.
   "?", and a note says so. The writing reviewer's questions are unchanged.
 - `rules/SCHEMA.md`: says so.
 
-## [Unreleased] — 2026-11-30 — The facts reviewer's greps run in review.py
+## [Unreleased] - 2026-11-30 - The facts reviewer's greps run in review.py
 
 - `scripts/review.py` runs the facts reviewer's greps itself, as it does the writing reviewer's:
   text greps on the section's `.tex` files read as they print (`tex_source.py` with the macro
@@ -43,7 +43,7 @@ All notable changes to the paper-writing skill.
 - `scripts/tex_source.py`: `CACHE` and `load_cache`, shared by `review.py` and the hook.
 - `rules/SCHEMA.md`, `CLAUDE.md`: say which text each reviewer's greps run on.
 
-## [Unreleased] — 2026-11-30 — Mechanical greps after every .tex edit, on the text a reader sees
+## [Unreleased] - 2026-11-30 - Mechanical greps after every .tex edit, on the text a reader sees
 
 - `hooks/mechanical_check.py` (PostToolUse, Write|Edit|MultiEdit; registered in `hooks/hooks.json`):
   in /paper-writing sessions, after each edit of a `.tex` file in the project, runs the text greps
@@ -73,7 +73,7 @@ All notable changes to the paper-writing skill.
   greps (A1–A4) are unchanged: the hook does not read the log. `expand_includes.py` still renders
   `@@grep-script`; no file uses it now.
 
-## [Unreleased] — 2026-11-30 — Rule patterns compiled with the regex package
+## [Unreleased] - 2026-11-30 - Rule patterns compiled with the regex package
 
 - `scripts/review.py` (the writing reviewer's auto-grep) and `scripts/check_rules.py` compile rule
   patterns with the `regex` package instead of `re`. `regex` accepts POSIX classes such as
@@ -83,7 +83,7 @@ All notable changes to the paper-writing skill.
   `check_rules.py` and `review.py --dry-run` give the same output with either.
 - `README.md`, `USAGE.md`, `CLAUDE.md`: the install line adds `regex` to `pyyaml`.
 
-## [Unreleased] — 2026-11-29 — Red-team protocol removed; reference fixes from the fork audit
+## [Unreleased] - 2026-11-29 - Red-team protocol removed; reference fixes from the fork audit
 
 - `red_team_protocol.md`, `rules/RT1-reviewer-instructions.md`, `rules/SK19-independent-review-step.md`
   and the parked `modes/run-review.md` are removed: `review_process.md` is the review process.
@@ -107,7 +107,7 @@ All notable changes to the paper-writing skill.
 - `craft_reference.md`, base register: "Interpret figures, don't just cite", from the removed quick
   reference, which had been its only home for the author.
 
-## [Unreleased] — 2026-11-29 — The skill is a Claude Code plugin
+## [Unreleased] - 2026-11-29 - The skill is a Claude Code plugin
 
 - `.claude-plugin/plugin.json` and `marketplace.json`: the repo is a plugin and its own marketplace.
   The plugin supplies the skill, the agents (`paper-writing:<name>`; `--agent <name>` still finds
@@ -125,7 +125,7 @@ All notable changes to the paper-writing skill.
 - `setup` is gone: install with `claude plugin install paper-writing --marketplace <clone>`. The
   `[paper-writing]` auto-mode `soft_deny` rule it wrote is dropped; bash-guard covers those writes.
 
-## [Unreleased] — 2026-11-17 — Reviewers report problems; the author decides the fix
+## [Unreleased] - 2026-11-17 - Reviewers report problems; the author decides the fix
 
 - `gate_semantic.md` (header) and `red_team_protocol.md`: a reviewer's finding gives the line and
   why it matters to a reader, no longer a concrete fix; the author decides the fix.
@@ -137,7 +137,7 @@ All notable changes to the paper-writing skill.
 - S33 and its copies: detail the reader does not need moves to the cut file, not the companion
   artifact.
 
-## [Unreleased] — 2026-11-17 — S33: validation detail belongs in the companion artifact
+## [Unreleased] - 2026-11-17 - S33: validation detail belongs in the companion artifact
 
 - Added **S33** to `gate_semantic.md` (Group 5): validation detail the reader does not need to trust
   the result moves to the companion artifact; the article keeps one sentence that cites it. Same
@@ -147,14 +147,14 @@ All notable changes to the paper-writing skill.
 - Cross-references to the semantic gate say "every S-numbered item" instead of a numeric range,
   which had drifted twice (S32 missing from two files, S33 from all).
 
-## [Unreleased] — 2026-10-10 — Venue examples become a drafting gate
+## [Unreleased] - 2026-10-10 - Venue examples become a drafting gate
 
 - Principle 10 ("read 3–5 recent accepted papers at the target venue") now appears in the ordered
   steps: a Stage 3 gate (once per writing session, before any draft) and step 4 of "Help me write
   section X". It previously lived only in `editorial_principles.md`, so an agent following the
   checklists step by step skipped it and drafted from rules alone.
 
-## [v3.2.0] — 2026-11-04 — Story mode, usage guide, synthetic examples
+## [v3.2.0] - 2026-11-04 - Story mode, usage guide, synthetic examples
 
 ### Added
 - **Story mode** (`story_mode.md`): ten steps (plus a short path for workshop papers and short deadlines) from an existing record (meeting notes, drafts, code, reviews, related work) to a paper story, a Draft 0 introduction and outline, a calibration spec, and a filled `project_context.md` that hands off to Stage 2. Each step has a request template, a done-when test and the usual failure with its corrective request; includes intro structures by venue and a failure-mode table.
@@ -166,24 +166,24 @@ All notable changes to the paper-writing skill.
 - The skill description names the defaults as the SNL lab's house style (customizable) and no longer lists specific papers as triggers.
 - `setup` installs `story_mode.md`.
 
-## [v3.1.0] — 2026-07-31 — S32: citation authenticity and bibliographic accuracy
+## [v3.1.0] - 2026-07-31 - S32: citation authenticity and bibliographic accuracy
 
-- Added **S32** to `gate_semantic.md` (Group 4 — Rigor and grounding, numbered out of sequence to
+- Added **S32** to `gate_semantic.md` (Group 4: Rigor and grounding, numbered out of sequence to
   avoid renumbering S19–S31): every `.bib` entry must be verified against a real, authoritative
-  source (RFC Editor, Crossref, dblp, Semantic Scholar) — not from model memory — for existence,
+  source (RFC Editor, Crossref, dblp, Semantic Scholar), not from model memory, for existence,
   complete and correctly-ordered author list, exact title, and correct venue/year. Closes a real gap:
   Principle 14 (`editorial_principles.md`) required every claim to *have* a citation but nothing
   checked that a citation was *real*. First applied against a 32-entry chapter bibliography outside
   this repo: 28 clean, 4 real discrepancies found (a one-year-off date, two real papers' metadata
   conflated under one entry, an RFC cited under the wrong number, an 11-author truncation on a
-  21-author paper) — zero outright hallucinations, but each would have misled a reader tracing the
+  21-author paper): zero outright hallucinations, but each would have misled a reader tracing the
   source. Updated the `S1–S31` range references in `README.md`, `CLAUDE.md`, and `loop_mode.md` to
   `S1–S31, S32`.
 
-## [v3.1.0] — 2026-07-23 — Artifact gate: render and inspect the PDF
+## [v3.1.0] - 2026-07-23 - Artifact gate: render and inspect the PDF
 
 ### Added
-- **`author_profile/gate_artifact.md`** — a fourth gate that audits the rendered PDF, not only the
+- **`author_profile/gate_artifact.md`**: a fourth gate that audits the rendered PDF, not only the
   source. **Part A** greps the compile log (`Overfull \hbox/\vbox`, undefined refs/citations,
   missing assets/colors). **Part B** renders every changed page and inspects each float for
   clipping/overflow, reused-float template-refit, legibility + axis units, color-as-only-channel,
@@ -200,41 +200,41 @@ All notable changes to the paper-writing skill.
   page and looking at it is the check that catches these. "Audited" now requires a render, not a
   mental pass.
 
-## [v3.0.1] — 2026-07-20 — Fix-level provenance in the audit ledger
+## [v3.0.1] - 2026-07-20 - Fix-level provenance in the audit ledger
 
 - The independent red-team's findings and the `/loop` audit ledger now **require citing the exact
-  rule ID** (`M#` from `gate_mechanical.md`, `S#` from `gate_semantic.md`) for every fix — e.g.
+  rule ID** (`M#` from `gate_mechanical.md`, `S#` from `gate_semantic.md`) for every fix, e.g.
   `§3.2: fixed 2× M11 passive, 1× M12 wordiness`. This restores full fix-level traceability (which
   rule each iteration addressed) that had been implicit after the v3.0.0 consolidation. Provenance
   keys to the self-contained gate IDs; no external-source citation is reintroduced.
 
-## [v3.0.0] — 2026-07-20 — Style-enforcement pipeline + three-gate architecture
+## [v3.0.0] - 2026-07-20 - Style-enforcement pipeline + three-gate architecture
 
 The skill moves from a style *reference* to an evidence-gated *enforcement pipeline*, and the style
 layer is consolidated from seven overlapping files into three clean gates.
 
 ### Added
-- **Mandatory style audit** on every tex edit — not user-triggered, applies to every paragraph-level change.
+- **Mandatory style audit** on every tex edit, not user-triggered, applies to every paragraph-level change.
 - **Independent, evidence-gated red-team** (`red_team_protocol.md`): a reviewer that did *not* write
   the text re-runs the greps and applies the semantic gate with a fresh-reader lens, returning
   findings rather than self-certifying "audited."
 - **`/loop` mode** (`loop_mode.md`): a resumable, disk-backed audit → red-team → fix cycle that
   processes one section per iteration and stops itself when every section is clean.
 - **Three-gate style architecture:**
-  - `author_profile/gate_mechanical.md` — the single greppable gate (M1–M18): em-dashes, antithesis,
-    filler/pompous/fancy words, passive voice, wordiness, term-drift — one grep script.
-  - `author_profile/gate_semantic.md` — the single reader-judgment gate (S1–S31): define-before-use,
+  - `author_profile/gate_mechanical.md`: the single greppable gate (M1–M18): em-dashes, antithesis,
+    filler/pompous/fancy words, passive voice, wordiness, term-drift; one grep script.
+  - `author_profile/gate_semantic.md`: the single reader-judgment gate (S1–S31): define-before-use,
     followability, coherence, consistency, rigor/grounding, honest positioning, figures, closure gate.
-  - `author_profile/craft_reference.md` — the positive "how to write" layer, in three registers
+  - `author_profile/craft_reference.md`: the positive "how to write" layer, in three registers
     (base/terse, conceptual/position, warm/narrative).
-- **Zero-tolerance active voice**, enforced in the base gate — no exceptions, including methods and
+- **Zero-tolerance active voice**, enforced in the base gate, no exceptions, including methods and
   evaluation.
-- **`DESIGN.md`** — the rationale and evidence behind each rule.
+- **`DESIGN.md`**: the rationale and evidence behind each rule.
 
 ### Changed
 - **Consolidated 7 style files into 3** (1,395 → 578 lines, 59% smaller) and resolved an internal
   contradiction where one file relaxed rules another hard-banned.
-- **De-named throughout** — registers are described by what they do, not modeled on any named
+- **De-named throughout**: registers are described by what they do, not modeled on any named
   researcher's voice; sources are credited factually in `DESIGN.md`, not framed as authorities to
   imitate.
 - **Lean README** (332 → ~150 lines); the rationale essay moved to `DESIGN.md`.
@@ -248,13 +248,13 @@ layer is consolidated from seven overlapping files into three clean gates.
   `gate_mechanical.md`, `gate_semantic.md`, and `craft_reference.md`. Forks that reference the old
   filenames must update their pointers.
 
-## [v2.0] — Figure synthesis
+## [v2.0] - Figure synthesis
 
 - Three-mode figure-synthesis workflow (spec → generate → critique) for non-data figures.
 - Seven figure archetypes; hybrid AI-image-prompt / TikZ generation; venue-specific styling.
 - Active-voice rule tightened (no passive for methodology).
 
-## [v1.0.0] — Writing pipeline
+## [v1.0.0] - Writing pipeline
 
 - Five-stage pipeline, 14 editorial principles, brainstorming workflow, rhetorical move sequences,
   section checklists, compression patterns.

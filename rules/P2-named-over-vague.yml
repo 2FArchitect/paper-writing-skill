@@ -17,7 +17,7 @@ author:
     agent in the subject slot, not "the existence of X." Every mechanism, baseline, and metric has a
     proper name; if a term could apply to any paper in the field, it does not belong.
 
-    **Rule**: Every baseline, metric, and abstraction should have a proper name. If the paper introduces a new concept, NAME it — the name becomes citable.
+    **Rule**: Every baseline, metric, and abstraction should have a proper name. If the paper introduces a new concept, NAME it; the name becomes citable.
 
     **The test**: If a term could apply to ANY paper in the field, it doesn't belong in YOUR paper. "Data-driven approach" could describe thousands of papers. A precise statement like "We cast X as a bin-packing problem" describes exactly one.
   why: |

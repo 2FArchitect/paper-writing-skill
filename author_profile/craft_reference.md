@@ -1,4 +1,4 @@
-# Craft Reference — how to write (the positive layer)
+# Craft Reference: how to write (the positive layer)
 
 > The "what to write INSTEAD" companion to the two gates. The Mechanical Gate and the
 > Semantic Gate catch defects; this file is drafting guidance. It is a reference to read while
@@ -10,7 +10,7 @@ papers; they are stated as self-standing rules, not attributed to any author.
 
 ---
 
-## Part 1 — The base register (default: terse, empirical)
+## Part 1: The base register (default: terse, empirical)
 
 The default for a systems/ML paper that designs something and measures it.
 
@@ -38,7 +38,7 @@ The default for a systems/ML paper that designs something and measures it.
   N×"). Banned: content-free preambles ("In this section, we describe our setup"). Test: does the
   opener tell a skim-reader what the section *concludes*?
 - **Calibrated confidence.** Strongly assertive; claims match evidence scope. No "we solve the
-  problem of" — instead "we address [specific aspect] of [bounded problem]." Zero hedging, with one
+  problem of"; instead "we address [specific aspect] of [bounded problem]." Zero hedging, with one
   exception: hedge a claim that genuinely outruns its evidence.
 - **Contribution framing.** Numbered, labeled list, each item a bold domain label + a claim (not a
   process description): "(1) Learning problem. We formulate… (2) Design. We implement… (3)
@@ -53,7 +53,7 @@ The default for a systems/ML paper that designs something and measures it.
 
 ---
 
-## Part 2 — Composition craft (general good-writing principles)
+## Part 2: Composition craft (general good-writing principles)
 
 Positive form of the craft items the gates hunt for. Adapted from standard writing craft
 (the "omit needless words" tradition).
@@ -79,7 +79,7 @@ Positive form of the craft items the gates hunt for. Adapted from standard writi
 
 ---
 
-## Part 3 — The plain, declarative register (the default target)
+## Part 3: The plain, declarative register (the default target)
 
 Short, plain, concrete, unpretentious. Say the thing, then stop.
 
@@ -95,7 +95,7 @@ Short, plain, concrete, unpretentious. Say the thing, then stop.
 
 ---
 
-## Part 4 — The conceptual / position-paper register
+## Part 4: The conceptual / position-paper register
 
 Use when the paper **argues a position, proposes an architecture, or is a vision/provocation**
 rather than measuring a system. This register RELAXES several base rules (noted); do not apply it
@@ -115,7 +115,7 @@ are kept where they carry the argument's logic. The conceptual vocabulary `funda
    Pre-empts the "why didn't you do X" reviewer.
 3. **One explicit purpose sentence.** "The purpose of this paper is to…".
 4. **Hedge the rationale, assert the measurement.** Design *reasoning* is hedged; measured *results*
-   are stated flat. **Never hedge a number you measured** — this carve-out holds in every register.
+   are stated flat. **Never hedge a number you measured**; this carve-out holds in every register.
 5. **Grade confidence to evidence** on a ladder: structural certainty ("Clearly,") → strong
    expectation ("we expect") → plausible ("it seems plausible") → open ("this is debatable") →
    conceded limit ("Of course,", "impossible to gauge precisely").
@@ -126,7 +126,7 @@ are kept where they carry the argument's logic. The conceptual vocabulary `funda
 9. **Name both costs of a trade-off; refuse to over-decide when it is genuinely open.** Defer to
    future experience rather than settling a question the evidence cannot.
 10. **Concede before the reader objects.** "Of course, these advantages come at the cost of…".
-11. **Front-load an honest limitations enumeration** — in the overview, not buried in a final
+11. **Front-load an honest limitations enumeration**, in the overview, not buried in a final
     paragraph. A frank "here is what it cannot do" earns trust for what it can.
 12. **Challenge the conventional wisdom explicitly.** Name the prevailing assumption, then position
     against it.
@@ -142,7 +142,7 @@ are kept where they carry the argument's logic. The conceptual vocabulary `funda
 18. **Name and reject the obvious alternative first.** Clear the path a reader would ask about
     before presenting yours, to earn trust ("One approach, which we do not take, is…").
 19. **Criteria first, then the solution as a compromise against them.** Enumerate the goals the
-    solution must satisfy, then present the proposal as meeting them — framed as a pragmatic
+    solution must satisfy, then present the proposal as meeting them, framed as a pragmatic
     compromise, not an optimum.
 20. **Extract the lesson explicitly.** After a result or worked example, state the takeaway in
     plain words so the reader cannot miss it ("the point to take away is…"), then interpret the
@@ -156,7 +156,7 @@ one-sentence approach summary ("In a nutshell, our strategy is…"); orient with
 
 ---
 
-## Part 5 — The warm / narrative register
+## Part 5: The warm / narrative register
 
 Use for **teaching prose, textbook-style writing, and some introductions** where a reader is being
 brought along, not a committee addressed.
@@ -164,7 +164,7 @@ brought along, not a committee addressed.
 1. **Warm, reader-facing register.** Write as if a specific reader is following, not to a committee.
 2. **Mixed sentence rhythm.** Intercut short declaratives with longer flowing sentences; avoid runs
    of 3+ sentences of similar length. Do not over-correct into a staccato chain of 10-word
-   sentences — the fix for one long sentence is usually two medium ones, not five short ones.
+   sentences: the fix for one long sentence is usually two medium ones, not five short ones.
 3. **Concrete before abstract.** A vivid example or specific image comes before the named
    abstraction. Show first, name second.
 4. **Sparing `I` / `you`** for author presence, in introductions only.
@@ -176,16 +176,16 @@ brought along, not a committee addressed.
 
 ---
 
-## Part 6 — Choosing the register
+## Part 6: Choosing the register
 
 | Paper job | Register | What flexes |
 |---|---|---|
-| Systems/ML design + measurement | Base (Part 1) + plain declarative (Part 3) | nothing — the terse default |
+| Systems/ML design + measurement | Base (Part 1) + plain declarative (Part 3) | nothing, the terse default |
 | Position / vision / architecture / provocation | Conceptual (Part 4) | longer sentences, hedged rationale, question headings, `one`/`I` |
 | Teaching / textbook / some intros | Warm narrative (Part 5) | mixed rhythm, `I`/`you`, concrete-first |
 
 **Held constant in EVERY register** (never relaxed): claim-first structure, active voice, the
-em-dash ban, no filler adjectives, named-over-vague, no passive voice, and — above all — measured
+em-dash ban, no filler adjectives, named-over-vague, no passive voice, and, above all, measured
 results are asserted plainly, never hedged. Sentence length, hedging of *rationale*, heading style, 
 and pronoun set flex between registers. Default to the base register unless the paper's job clearly 
 calls for another.

@@ -14,7 +14,7 @@ grep:
 
 author:
   text: &text |
-    **M1. Em-dashes — BANNED, no exceptions.** No `---` (em), no ` -- ` (en used as a dash), no
+    **M1. Em-dashes: BANNED, no exceptions.** No `---` (em), no ` -- ` (en used as a dash), no
     `—`/`–` (Unicode). Replace with a comma, colon,
     parentheses, or full stop. Parenthetical aside → parentheses; appositive → commas; dramatic
     reveal → new sentence.

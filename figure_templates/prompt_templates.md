@@ -17,7 +17,7 @@ Create a clean, professional architecture diagram for a systems research paper.
 
 SYSTEM NAME: {{system_name}}
 
-OVERALL FLOW: {{flow_direction — e.g., "left to right" or "top to bottom"}}
+OVERALL FLOW: {{flow_direction, e.g., "left to right" or "top to bottom"}}
 
 COMPONENTS (in order of data flow):
 {{for each component in figure_spec.components:}}
@@ -34,7 +34,7 @@ GROUPINGS (draw dashed boundary boxes around these sets):
 - "{{group.label}}": contains [{{group.contains}}]
 {{end for}}
 
-KEY CONTRIBUTION: The component [{{emphasis_component}}] is the paper's main contribution — make it visually prominent (thicker border, slightly larger, brighter color).
+KEY CONTRIBUTION: The component [{{emphasis_component}}] is the paper's main contribution; make it visually prominent (thicker border, slightly larger, brighter color).
 
 ANNOTATIONS:
 {{for each annotation in figure_spec.annotations:}}
@@ -72,27 +72,27 @@ ILLUSTRATION TYPE: {{one of: before_after | spatial_analogy | visual_metaphor | 
 LEFT PANEL ("Before" / "Problem"):
 - Title: "{{before_title}}"
 - Show: {{description of the problematic state}}
-- Visual elements: {{what to draw — e.g., "scattered points with no structure, arrows pointing in random directions"}}
+- Visual elements: {{what to draw, e.g., "scattered points with no structure, arrows pointing in random directions"}}
 - Color: use red (#EE6677) and grey (#BBBBBB) to convey the problem
 
 RIGHT PANEL ("After" / "Solution"):
 - Title: "{{after_title}}"
 - Show: {{description of the improved state}}
-- Visual elements: {{what to draw — e.g., "organized clusters with clear boundaries, arrows aligned"}}
+- Visual elements: {{what to draw, e.g., "organized clusters with clear boundaries, arrows aligned"}}
 - Color: use blue (#4477AA) and green (#228833) to convey the solution
 
 DIVIDING ELEMENT: {{arrow, vertical line, or transformation symbol between panels}}
 {{end if}}
 
 {{if spatial_analogy:}}
-SPACE: {{describe the conceptual space — e.g., "2D embedding space"}}
+SPACE: {{describe the conceptual space, e.g., "2D embedding space"}}
 ELEMENTS IN SPACE:
 {{list of elements and their spatial positions/relationships}}
-KEY INSIGHT: {{what the spatial arrangement reveals — e.g., "similar items cluster, dissimilar items separate"}}
+KEY INSIGHT: {{what the spatial arrangement reveals, e.g., "similar items cluster, dissimilar items separate"}}
 {{end if}}
 
 {{if visual_metaphor:}}
-METAPHOR: {{the analogy — e.g., "funnel" for progressive filtering, "bridge" for connecting domains}}
+METAPHOR: {{the analogy, e.g., "funnel" for progressive filtering, "bridge" for connecting domains}}
 CONCRETE MAPPING:
 - {{metaphor element 1}} represents {{technical concept 1}}
 - {{metaphor element 2}} represents {{technical concept 2}}
@@ -122,7 +122,7 @@ SIZE: {{width}} inches wide.
 1. Determine the illustration type from figure_spec.md's Content section
 2. Fill in the appropriate conditional block
 3. For before/after: the "before" state should match the Problem Gap from `project_context.md`; the "after" state should match the key contribution
-4. Keep the illustration abstract and geometric — no realistic imagery
+4. Keep the illustration abstract and geometric, no realistic imagery
 
 ---
 
@@ -135,17 +135,17 @@ SIZE: {{width}} inches wide.
 ```
 Create a comparison diagram for a systems research paper showing two approaches side by side.
 
-LEFT SIDE — "{{existing_approach_name}}" (the limitation):
+LEFT SIDE, "{{existing_approach_name}}" (the limitation):
 - Components: {{list of components in the existing approach}}
 - Data flow: {{how data moves through the existing approach}}
-- FAILURE POINT: {{where and why it breaks — mark with red (#EE6677)}}
-- Label: "{{short failure description — e.g., 'Misses pattern X'}}"
+- FAILURE POINT: {{where and why it breaks; mark with red (#EE6677)}}
+- Label: "{{short failure description, e.g., 'Misses pattern X'}}"
 
-RIGHT SIDE — "{{proposed_approach_name}}" (the solution):
+RIGHT SIDE, "{{proposed_approach_name}}" (the solution):
 - Components: {{list of components in the proposed approach}}
 - Data flow: {{how data moves through the proposed approach}}
-- SUCCESS POINT: {{where the improvement happens — mark with green (#228833)}}
-- Label: "{{short success description — e.g., 'Captures pattern X'}}"
+- SUCCESS POINT: {{where the improvement happens; mark with green (#228833)}}
+- Label: "{{short success description, e.g., 'Captures pattern X'}}"
 
 SHARED ELEMENTS:
 - Both sides receive the same input: {{input description}}
@@ -163,8 +163,8 @@ SIZE: {{width}} inches wide (typically full-width for maximum clarity).
 ```
 
 **Assembly instructions:**
-1. The left side comes from the Problem Gap in `project_context.md` — the structural limitation of existing work
-2. The right side comes from the key contribution — the insight that fixes the limitation
+1. The left side comes from the Problem Gap in `project_context.md`, the structural limitation of existing work
+2. The right side comes from the key contribution, the insight that fixes the limitation
 3. Shared elements should be visually identical to emphasize that the difference is surgical, not wholesale
 
 ---

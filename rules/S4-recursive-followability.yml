@@ -9,7 +9,7 @@ grep: []
 
 writing:
   text: |
-    **S4. Recursive followability (MAJOR).** Apply one question at every layer — section → subsection →
+    **S4. Recursive followability (MAJOR).** Apply one question at every layer: section → subsection →
     paragraph → sentence → keyword: *"Given only what precedes this point, can the reader follow the
     current argument?"* Flag any layer that leans on a term, number, or claim before the reader was
     given what they need: forward references to unseen figures, terms used before their gloss, and

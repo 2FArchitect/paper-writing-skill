@@ -1,4 +1,4 @@
-**1. Page count.** Extract page count from the compiled PDF and compare against the venue's limit (from `project_context.md`). Flag whether references/appendices count — this varies by venue.
+**1. Page count.** Extract page count from the compiled PDF and compare against the venue's limit (from `project_context.md`). Flag whether references/appendices count; this varies by venue.
 ```bash
 pdfinfo paper.pdf | grep Pages
 ```
@@ -20,7 +20,7 @@ If any font shows `no` in the `emb` column, flag it and suggest adding `\usepack
 grep -rn '\\includegraphics' *.tex  # list all figure references
 file figures/*.pdf figures/*.png 2>/dev/null  # check file types
 ```
-Flag any PNG/JPG figures — these should be vector unless they are photographs or screenshots.
+Flag any PNG/JPG figures; these should be vector unless they are photographs or screenshots.
 
 **5. Anonymization (if double-blind).** Search all `.tex` files for author names, institution names, grant numbers, acknowledgment sections, and self-citations that could reveal identity.
 ```bash

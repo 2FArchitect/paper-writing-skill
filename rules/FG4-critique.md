@@ -1,4 +1,4 @@
-## Mode 3: Critique — "Does this figure serve the paper?"
+## Mode 3: Critique, "Does this figure serve the paper?"
 
 ### Step 1: Load Context
 
@@ -64,8 +64,8 @@ Present results as a table:
 | Caption quality | PASS/REVISE | ... |
 
 **Overall verdict:**
-- **PASS** — all checks pass. The figure is ready for inclusion.
-- **REVISE** — one or more checks failed. List the specific action items and suggest re-running `/paper-writing figure generate` with updated spec/prompt.
+- **PASS**: all checks pass. The figure is ready for inclusion.
+- **REVISE**: one or more checks failed. List the specific action items and suggest re-running `/paper-writing figure generate` with updated spec/prompt.
 
 ### Step 4: Update the Spec
 
@@ -81,7 +81,7 @@ When a paper has multiple non-data figures, enforce consistency across all of th
 
 1. **Color semantics**: If blue represents "our system" in Figure 1, it must represent "our system" in all figures. Document the color-to-meaning mapping in the first `figure_spec.md` and reference it from all others.
 2. **Node shapes**: Consistent shape vocabulary across figures (rectangles for processing stages, cylinders for data stores, diamonds for decision points).
-3. **Font and line weight**: Identical across all figures — use the shared styles from `venue_styles.md`.
+3. **Font and line weight**: Identical across all figures; use the shared styles from `venue_styles.md`.
 4. **Naming**: The same component must have the same label in every figure. If the architecture overview calls it "Encoder Stage," the component detail figure must also call it "Encoder Stage."
 5. **Level of detail**: Figures at the same level of abstraction should have similar visual complexity. An architecture overview shouldn't be more detailed than a component detail figure.
 

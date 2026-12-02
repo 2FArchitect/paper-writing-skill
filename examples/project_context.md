@@ -29,7 +29,7 @@
 <!-- Round 2: Write each as a RESULT, not an action. -->
 <!-- "We show that X" not "We propose X." -->
 
-### Claim 1: [Section reference — e.g., §4.2]
+### Claim 1: [Section reference, e.g., §4.2]
 [State the claim with a specific number or concrete finding]
 - **Evidence:** [Figure/table/experiment that proves it]
 - **Dataset:** [What data supports this]
@@ -50,9 +50,9 @@
 
 - **Paper type:** [Systems (contribution = what you built) / Measurement (contribution = what you found)]
 - **Closest competing works:**
-  1. [Work A] — structurally different because [...]
-  2. [Work B] — structurally different because [...]
-  3. [Work C] — structurally different because [...]
+  1. [Work A]: structurally different because [...]
+  2. [Work B]: structurally different because [...]
+  3. [Work C]: structurally different because [...]
 
 ## Section Architecture
 
@@ -96,7 +96,7 @@
 <!-- Archetypes: architecture_overview | pipeline_flow | component_detail | -->
 <!-- concept_illustration | comparison_schematic | taxonomy | deployment_diagram -->
 
-1. **[Figure name]** — §[section]
+1. **[Figure name]**, §[section]
    - **Archetype:** [archetype]
    - **Shows:** [what the reader should understand]
    - **Claim supported:** [which contribution claim]
@@ -104,9 +104,9 @@
 ### Data Figures (plots from experimental results)
 
 <!-- For each: name, section, data source, what it shows. -->
-<!-- These go through /viz — brainstorm → plan → execute → analyze. -->
+<!-- These go through /viz: brainstorm → plan → execute → analyze. -->
 
-1. **[Figure name]** — §[section]
+1. **[Figure name]**, §[section]
    - **Shows:** [what the reader should understand]
    - **Data source:** [which dataset/experiment]
 

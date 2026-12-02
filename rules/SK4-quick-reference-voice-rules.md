@@ -6,7 +6,7 @@ These are extracted from the detailed files above. In case of conflict, the file
 - Mean sentence length: ~21 words. Maximum: ~40 words (contribution lists only).
 - Topic sentences assert claims. Never open a paragraph with background or context.
 - Zero hedging. "We show" not "We believe." "X reduces Y by N×" not "X may help reduce Y."
-- Active voice everywhere — no exceptions. Passive voice obscures agency and weakens prose.
+- Active voice everywhere, no exceptions. Passive voice obscures agency and weakens prose.
 - No filler adjectives: never use "novel," "significant," "state-of-the-art," "comprehensive," "robust," "substantial," "promising," "impressive." Replace with specific numbers or delete.
 - Signpost through claims: section openers may state the section's conclusion ("This section shows that X reduces Y by N×") but never use content-free placeholders ("In this section, we describe..."). The test: does the opener tell a skim-reader what the section *concludes*?
 - No exclamation marks. No rhetorical questions outside introductions.

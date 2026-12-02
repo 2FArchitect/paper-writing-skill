@@ -1,8 +1,8 @@
-# Semantic Gate — the reader-judgment style audit
+# Semantic Gate: the reader-judgment style audit
 
 > The failures a grep cannot catch: undefined terms, thesis drift, unparseable sentences,
 > ungrounded numbers, inconsistent naming, dishonest positioning. These are what reviewers
-> actually reject on. Run this in the red-team and `/loop` passes, with a FRESH-READER lens — a
+> actually reject on. Run this in the red-team and `/loop` passes, with a FRESH-READER lens: a
 > reviewer who has not seen the paper and did not write the text. Each item returns findings
 > (category, line, why it matters to a reader), not a yes/no; the author decides the fix.
 > Severity: MAJOR = reviewer-visible confusion;
@@ -12,7 +12,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 1 — Accessibility and followability
+## Group 1: Accessibility and followability
 
 @../rules/S1-define-before-use.yml#reviewers
 
@@ -28,7 +28,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 2 — Coherence and consistency
+## Group 2: Coherence and consistency
 
 @../rules/S7-thesis-tie.yml#reviewers
 
@@ -42,7 +42,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 3 — Directness
+## Group 3: Directness
 
 @../rules/S12-deliver-the-noun.yml#reviewers
 
@@ -52,7 +52,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 4 — Rigor and grounding
+## Group 4: Rigor and grounding
 
 @../rules/S15-no-orphan-numbers.yml#reviewers
 
@@ -66,7 +66,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 5 — Structure and framing
+## Group 5: Structure and framing
 
 @../rules/S19-requirement-closure.yml#reviewers
 
@@ -84,7 +84,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 6 — Figures (verify by looking, not by checklist)
+## Group 6: Figures (verify by looking, not by checklist)
 
 @../rules/S25-no-text-panels.yml#reviewers
 
@@ -96,7 +96,7 @@ Greppable checks live in `gate_mechanical.md`; positive drafting guidance in `cr
 
 ---
 
-## Group 7 — Process: red-team lenses and the closure gate
+## Group 7: Process: red-team lenses and the closure gate
 
 @../rules/S29-distinct-lenses.md
 

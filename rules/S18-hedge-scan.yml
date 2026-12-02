@@ -12,7 +12,7 @@ grep: []
 author:
   text: |
     **Calibrated confidence.** Strongly assertive; claims match evidence scope. No "we solve the
-    problem of" — instead "we address [specific aspect] of [bounded problem]." Zero hedging, with one
+    problem of"; instead "we address [specific aspect] of [bounded problem]." Zero hedging, with one
     exception: hedge a claim that genuinely outruns its evidence.
   why:
   examples:

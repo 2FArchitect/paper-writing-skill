@@ -14,7 +14,7 @@
 ## Purpose
 
 - **Paper claim supported:** [the exact claim from project_context.md this figure serves]
-- **What it shows:** [1-2 sentences — what should the reader understand after looking at this figure?]
+- **What it shows:** [1-2 sentences: what should the reader understand after looking at this figure?]
 - **Why this figure exists:** [what would be lost if it were removed?]
 - **Role in narrative:** [motivation | design explanation | evidence summary | positioning]
 
@@ -50,12 +50,12 @@
 - **Flow direction:** [left-to-right / top-to-bottom / radial]
 - **Hierarchy levels:** [how many vertical or horizontal tiers]
 - **Symmetry constraints:** [any components that must be visually parallel, e.g., "encoder and decoder are symmetric"]
-- **Size target:** [single-column (3.33in) / full-width (7.0in) — adjust per venue from venue_styles.md]
+- **Size target:** [single-column (3.33in) / full-width (7.0in); adjust per venue from venue_styles.md]
 
 ## Styling
 
 - **Color mapping:** [which semantic category maps to which palette color]
-- **Emphasis:** [which component is the paper's key contribution — should be visually prominent via color, border weight, or size]
+- **Emphasis:** [which component is the paper's key contribution, should be visually prominent via color, border weight, or size]
 - **Consistency notes:** [references to other figures in this paper whose style this must match]
 
 ## Generation
@@ -86,6 +86,6 @@
 ## Status
 
 - **Spec complete:** [yes / no]
-- **Generated:** [yes / no — date if yes]
+- **Generated:** [yes / no; date if yes]
 - **Critique passed:** [yes / no]
 - **Iteration notes:** [what changed between versions]

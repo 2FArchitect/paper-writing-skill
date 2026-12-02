@@ -1,4 +1,4 @@
-## Mode 1: Spec — "What does this figure need to show?"
+## Mode 1: Spec, "What does this figure need to show?"
 
 ### Step 1: Identify Non-Data Figures
 
@@ -18,7 +18,7 @@ Present a summary table:
 
 ### Step 2: Walk Through Archetype-Specific Questions
 
-For each non-data figure, ask the questions below. Skip questions the author has already answered in `project_context.md`. Push back on vague answers — every answer should be specific enough to appear in a generation prompt.
+For each non-data figure, ask the questions below. Skip questions the author has already answered in `project_context.md`. Push back on vague answers; every answer should be specific enough to appear in a generation prompt.
 
 #### Architecture Overview Questions
 
@@ -58,8 +58,8 @@ For each non-data figure, ask the questions below. Skip questions the author has
    - **Spatial analogy**: "Think of this as a 2D space where..."
    - **Visual metaphor**: "This works like a funnel / bridge / filter..."
    - **Process contrast**: "Existing approach does X; ours does Y"
-4. What are the concrete elements in the illustration? (No abstract blobs — every shape must represent something named.)
-5. Where is the "aha moment" — the point where the reader sees why the old way fails?
+4. What are the concrete elements in the illustration? (No abstract blobs; every shape must represent something named.)
+5. Where is the "aha moment", the point where the reader sees why the old way fails?
 
 #### Comparison Schematic Questions
 
@@ -67,7 +67,7 @@ For each non-data figure, ask the questions below. Skip questions the author has
 2. What is the shared input to both approaches?
 3. Where exactly does the existing approach fail? (Name the specific step or assumption.)
 4. Where exactly does the proposed approach succeed? (Name the corresponding step.)
-5. What structural element is different between the two? (Not just "ours is better" — what specific mechanism differs?)
+5. What structural element is different between the two? (Not just "ours is better"; what specific mechanism differs?)
 6. Are there components shared between both approaches? (These should be visually identical.)
 
 #### Taxonomy / Classification Questions
@@ -76,7 +76,7 @@ For each non-data figure, ask the questions below. Skip questions the author has
 2. What are the axes or dimensions of classification?
 3. Which quadrant/category/branch does this paper occupy?
 4. Is the key insight that this paper fills an **empty quadrant** or creates a **new branch**?
-5. What specific prior works go in each category? (Name them — "Work A [citation]".)
+5. What specific prior works go in each category? (Name them: "Work A [citation]".)
 6. Is this a 2x2 matrix, a hierarchical tree, or a Venn diagram?
 
 #### Deployment / System Diagram Questions

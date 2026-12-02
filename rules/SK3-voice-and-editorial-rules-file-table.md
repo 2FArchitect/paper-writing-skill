@@ -11,5 +11,5 @@ Claude MUST read these files from this skill's directory. They contain the detai
 | `author_profile/gate_artifact.md` | **The rendered-artifact gate (A1–A9).** Compile + grep the `.log` (overfull boxes, undefined refs, missing assets), then render + inspect every changed page for clipped/overflowing floats, reused-float refit, legibility, color-as-only-channel, caption terseness, and placement. Catches what a source-only pass cannot see. Run on every edit that touches a float, caption, or table. |
 | `author_profile/compression_patterns.md` | 7 compression operations with before/after examples and quantitative benchmarks |
 | `author_profile/rhetorical_moves.md` | Cross-section move sequences for introduction (6 moves), design (5 moves), evaluation (6 moves), related work (3 moves) |
-| `author_profile/intervention_types.md` | 7 types of advisor interventions — use this to simulate advisor feedback on drafts |
+| `author_profile/intervention_types.md` | 7 types of advisor interventions; use this to simulate advisor feedback on drafts |
 | `loop_mode.md` | Resumable `/loop` audit-and-fix protocol: a disk-backed ledger, one section per iteration, self-terminating when clean. |

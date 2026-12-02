@@ -9,4 +9,4 @@
 | 5. Ablation | Design choice validation | Shows each component contributes. Answers "is your design over-engineered?" |
 | 6. Robustness | External validity | Temporal generalization, spatial generalization, computational overhead. |
 
-**Evolution**: Student drafts use Move 2 only (head-to-head). The advisor adds Moves 3–6. The Takeaway (Move 4) is the signature addition — absent from all early drafts, present in all final versions.
+**Evolution**: Student drafts use Move 2 only (head-to-head). The advisor adds Moves 3–6. The Takeaway (Move 4) is the signature addition, absent from all early drafts, present in all final versions.

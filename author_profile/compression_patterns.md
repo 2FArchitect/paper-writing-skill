@@ -44,7 +44,7 @@ Late-stage compression is a universal part of the writing process. This document
 
 **Quantitative signature**: The largest single deletions in any paper are tutorial material.
 
-**Principle**: If the venue's reviewers already know it, it doesn't belong. The only exception: when the paper redefines a known concept in a new way — then the redefinition IS the contribution.
+**Principle**: If the venue's reviewers already know it, it doesn't belong. The only exception: when the paper redefines a known concept in a new way, then the redefinition IS the contribution.
 
 **Operation (validation detail)**: Ask of each sentence of method or validation detail: does the reader need it in the article to trust the result? If yes, it stays. If no, it moves to the cut file.
 
@@ -78,7 +78,7 @@ Late-stage compression is a universal part of the writing process. This document
 
 **After**: 3 paragraphs of grouped results + 1 Takeaway paragraph that states the implication.
 
-**Principle**: The reader doesn't need every number — they need the PATTERN. Takeaway paragraphs compress results into interpretations.
+**Principle**: The reader doesn't need every number; they need the PATTERN. Takeaway paragraphs compress results into interpretations.
 
 ---
 
@@ -100,7 +100,7 @@ Late-stage compression is a universal part of the writing process. This document
 |---|---|
 | 10–20% | Draft was already close to final form. Light polish needed. |
 | 30–50% | Normal. The authors now know what matters vs. what was interesting to write about. |
-| 50–65% | Crisis compression — the framing changed fundamentally. Content was cut because the narrative shifted, not because it was wordy. |
+| 50–65% | Crisis compression: the framing changed fundamentally. Content was cut because the narrative shifted, not because it was wordy. |
 | >65% | Likely indicates a structural rewrite, not just compression. |
 
 ---
@@ -113,6 +113,6 @@ Every paper follows this pattern:
 2. **Advisor edit round 1**: May EXPAND (add "why" arguments, structural labels)
 3. **Advisor edit round 2+**: COMPRESS (remove what doesn't serve the argument)
 
-The expansion peak is never the final version. The compression pass is a sign of editorial maturity — the authors finally know what matters.
+The expansion peak is never the final version. The compression pass is a sign of editorial maturity: the authors finally know what matters.
 
 This arc is observable at every scale: sentences shorten, paragraphs merge, sections consolidate, total character count decreases in the final pass.

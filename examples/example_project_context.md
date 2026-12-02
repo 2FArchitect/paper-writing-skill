@@ -55,8 +55,8 @@ Two claims, in order: Tessel serves more requests from the edge at the same capa
 | §3 Cost Model | 2 | Why first-miss signals justify placement | Figure 3 (cost model inputs) |
 | §4 Tessel Design | 2 | Controller, signal exchange, placement | Figure 4 (architecture) |
 | §5 Evaluation | 3.5 | Claims 1–2 | Figures 5–7, Tables 2–4 |
-| §6 Related Work | 1 | Positioning (three categories above) | — |
-| §7 Conclusion | 0.5 | Synthesis | — |
+| §6 Related Work | 1 | Positioning (three categories above) | - |
+| §7 Conclusion | 0.5 | Synthesis | - |
 
 ## Locked Decisions
 
@@ -76,28 +76,28 @@ Two claims, in order: Tessel serves more requests from the edge at the same capa
 
 ### Non-Data Figures (architecture, pipeline, concept diagrams)
 
-1. **Per-site vs. cross-site placement** — §1
+1. **Per-site vs. cross-site placement**, §1
    - **Archetype:** comparison_schematic
    - **Shows:** under per-site policies every site pays its own cold miss; under Tessel one site's first miss places the object at its neighbours.
    - **Claim supported:** Claim 1
-2. **Cost model inputs** — §3
+2. **Cost model inputs**, §3
    - **Archetype:** concept_illustration
    - **Shows:** first-miss signals, object size, and remaining capacity combine into a per-site placement score.
    - **Claim supported:** Claim 1
-3. **Tessel architecture** — §4
+3. **Tessel architecture**, §4
    - **Archetype:** architecture_overview
    - **Shows:** edge sites → first-miss reports → placement controller → placement orders back to sites.
    - **Claim supported:** Claims 1 and 2
 
 ### Data Figures (plots from experimental results)
 
-1. **Repeated cold misses across sites** — §2
+1. **Repeated cold misses across sites**, §2
    - **Shows:** most misses at a site are for objects another site has already requested.
    - **Data source:** Trace A, Trace B
-2. **Hit rate vs. cache capacity** — §5.2
+2. **Hit rate vs. cache capacity**, §5.2
    - **Shows:** Tessel's hit rate exceeds every per-site policy at each capacity point.
    - **Data source:** trace-driven simulator on Trace A and Trace B
-3. **Placement decision latency (CDF)** — §5.4
+3. **Placement decision latency (CDF)**, §5.4
    - **Shows:** p50 and p99 time from a first-miss report to a placement order.
    - **Data source:** prototype on Trace A
 

@@ -1,4 +1,4 @@
-## Mode 2: Generate — "Produce the figure"
+## Mode 2: Generate, "Produce the figure"
 
 ### Step 1: Read the Figure Spec
 

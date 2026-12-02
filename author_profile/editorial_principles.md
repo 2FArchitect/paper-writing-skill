@@ -73,20 +73,20 @@ These 14 principles are distilled from systematic analysis of multiple paper rev
 
 | # | Principle | Impact |
 |---|-----------|--------|
-| 1 | Introduction-twice (Draft 0 → Evaluation → Final intro) | High — prevents both frameless evaluation and overcommitment |
-| 2 | Named over vague | High — precision correlates with acceptance |
-| 3 | What → Why → So-What headings | High — enables skim-reading |
-| 4 | Compress after expanding | Medium — improves focus |
-| 5 | Structural rewrites over polishing | High — fundamental to the process |
-| 6 | Labeled paragraphs as narrative contracts | Medium — stabilizes structure |
-| 7 | Problem-first, not method-first | High — determines competitive frame |
-| 8 | Takeaway paragraphs | Medium — aids skim-reading |
-| 9 | Dual evaluation for dual claims | Medium — prevents evaluation confusion |
-| 10 | Venue-specific adaptation | Medium — surface conventions matter |
-| 11 | Rejection drives abstraction | High — explains multi-venue journeys |
-| 12 | Student draft is material | Meta — defines collaboration model |
-| 13 | Measurement vs. systems identity stability | Meta — determines advising strategy |
-| 14 | Technical claims require citations | High — uncited claims read as fluff |
+| 1 | Introduction-twice (Draft 0 → Evaluation → Final intro) | High: prevents both frameless evaluation and overcommitment |
+| 2 | Named over vague | High: precision correlates with acceptance |
+| 3 | What → Why → So-What headings | High: enables skim-reading |
+| 4 | Compress after expanding | Medium: improves focus |
+| 5 | Structural rewrites over polishing | High: fundamental to the process |
+| 6 | Labeled paragraphs as narrative contracts | Medium: stabilizes structure |
+| 7 | Problem-first, not method-first | High: determines competitive frame |
+| 8 | Takeaway paragraphs | Medium: aids skim-reading |
+| 9 | Dual evaluation for dual claims | Medium: prevents evaluation confusion |
+| 10 | Venue-specific adaptation | Medium: surface conventions matter |
+| 11 | Rejection drives abstraction | High: explains multi-venue journeys |
+| 12 | Student draft is material | Meta: defines collaboration model |
+| 13 | Measurement vs. systems identity stability | Meta: determines advising strategy |
+| 14 | Technical claims require citations | High: uncited claims read as fluff |
 
 ---
 
@@ -99,4 +99,4 @@ These 14 principles are distilled from systematic analysis of multiple paper rev
 
 For **writing feedback**: Given a draft, identify which principles are violated. If the introduction leads with "ML has shown impressive results...", flag Principle 7. If section headings are descriptive, flag Principle 3. If technical claims lack citations, flag Principle 14.
 
-For **advisor simulation**: Apply in order: Principle 1 (check whether the introduction promises match evaluation evidence — if not, rewrite the introduction from scratch) → Principle 7 (reframe problem-first) → Principle 3 (rewrite headings) → Principle 2 (replace generic terms) → Principle 14 (verify citations) → Principle 4 (compress).
+For **advisor simulation**: Apply in order: Principle 1 (check whether the introduction promises match evaluation evidence; if not, rewrite the introduction from scratch) → Principle 7 (reframe problem-first) → Principle 3 (rewrite headings) → Principle 2 (replace generic terms) → Principle 14 (verify citations) → Principle 4 (compress).

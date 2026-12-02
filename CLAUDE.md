@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repo Is
 
-A Claude Code **skill** (invoked via `/paper-writing`) that encodes the writing methodology of the [Systems and Networking Lab (SNL)](https://github.com/SNL-UCSB) at UC Santa Barbara. Part of a [three-skill family](https://github.com/SNL-UCSB) (literature-survey, data-visualization, paper-writing) that compresses the operational middle of the research pipeline. It is not a traditional codebase — there is no build system, no tests, and no application code. The repo contains markdown files that Claude reads at runtime to enforce editorial rules, rhetorical move sequences, and a structured writing pipeline.
+A Claude Code **skill** (invoked via `/paper-writing`) that encodes the writing methodology of the [Systems and Networking Lab (SNL)](https://github.com/SNL-UCSB) at UC Santa Barbara. Part of a [three-skill family](https://github.com/SNL-UCSB) (literature-survey, data-visualization, paper-writing) that compresses the operational middle of the research pipeline. It is not a traditional codebase: there is no build system, no tests, and no application code. The repo contains markdown files that Claude reads at runtime to enforce editorial rules, rhetorical move sequences, and a structured writing pipeline.
 
 ## Installation
 
@@ -29,15 +29,15 @@ The plugin supplies the skill (root `SKILL.md`), the agents (`agents/`) and the 
 **agents/** holds the two reviewer agents and **scripts/review.py** (with `scripts/agent-interview.py`) runs them, one rule per question; `review_process.md` (printed into SKILL.md by its last `!` line) is how the author runs a review. The plugin supplies the agents (`paper-writing:<name>`; `--agent <name>` finds them); `review.py` sends a paper's `.paper-writing/agents/<actor>.md` in the reviewer's opening message when it exists, and runs the reviewers' greps itself (text greps on the review copy for both reviewers; the facts reviewer's `target: bib` greps on the `.bib`).
 
 **author_profile/** contains the editorial rules (source of truth for all style enforcement). The
-style layer is organized into three files by mechanism — one mechanical gate, one semantic gate,
+style layer is organized into three files by mechanism: one mechanical gate, one semantic gate,
 one positive craft reference:
-- `editorial_principles.md` — 14 cross-paper principles with evidence from forensic revision analysis
-- `craft_reference.md` — how to write (the positive layer): sentence-level style (~21-word mean, claim-first, active voice, named-over-vague) and three registers (base/terse, conceptual/position, warm/narrative)
-- `gate_mechanical.md` — the single greppable style gate (M1–M18): em-dashes, antithesis, intensifiers, banned/pompous/fancy words, passive voice, wordiness, term-drift; its greps run after every `.tex` edit (`hooks/mechanical_check.py`)
-- `gate_semantic.md` — the single reader-judgment gate (every S-numbered item): define-before-use, followability, coherence/consistency, rigor/grounding, honest positioning, figures, closure gate
-- `compression_patterns.md` — 7 compression operations with before/after examples
-- `rhetorical_moves.md` — cross-section move sequences
-- `intervention_types.md` — 7 advisor intervention types for draft review
+- `editorial_principles.md`: 14 cross-paper principles with evidence from forensic revision analysis
+- `craft_reference.md`: how to write (the positive layer): sentence-level style (~21-word mean, claim-first, active voice, named-over-vague) and three registers (base/terse, conceptual/position, warm/narrative)
+- `gate_mechanical.md`: the single greppable style gate (M1–M18): em-dashes, antithesis, intensifiers, banned/pompous/fancy words, passive voice, wordiness, term-drift; its greps run after every `.tex` edit (`hooks/mechanical_check.py`)
+- `gate_semantic.md`: the single reader-judgment gate (every S-numbered item): define-before-use, followability, coherence/consistency, rigor/grounding, honest positioning, figures, closure gate
+- `compression_patterns.md`: 7 compression operations with before/after examples
+- `rhetorical_moves.md`: cross-section move sequences
+- `intervention_types.md`: 7 advisor intervention types for draft review
 
 **writing_checklists/** contains post-draft structural checklists (intro, evaluation, design, related work). These run automatically after every section draft.
 
@@ -51,13 +51,13 @@ one positive craft reference:
 
 This repository is public. Every example must be synthetic. A group's real cases, project records and internal notes belong in a private overlay skill (an installed skill whose name ends in `paper-writing-lab`), never here.
 
-**figure_synthesis_guide.md** defines the 3-mode workflow (spec → generate → critique) for non-data figures — architecture diagrams, pipeline illustrations, concept diagrams, comparison schematics. Uses a hybrid approach: AI image generation prompts (Gemini/DALL-E) for visually rich figures, TikZ for precise structural figures.
+**figure_synthesis_guide.md** defines the 3-mode workflow (spec → generate → critique) for non-data figures: architecture diagrams, pipeline illustrations, concept diagrams, comparison schematics. Uses a hybrid approach: AI image generation prompts (Gemini/DALL-E) for visually rich figures, TikZ for precise structural figures.
 
 **figure_templates/** contains supporting files for figure synthesis:
-- `venue_styles.md` — column widths, fonts, color palette, and styling blocks for NSDI/SIGCOMM/IMC
-- `prompt_templates.md` — AI image generation prompt skeletons per archetype (architecture overview, concept illustration, comparison schematic, deployment diagram)
-- `tikz_skeletons.md` — TikZ starter templates per archetype (pipeline flow, component detail, taxonomy)
-- `figure_spec_template.md` — per-figure spec template (filled during spec mode, consumed during generate mode)
+- `venue_styles.md`: column widths, fonts, color palette, and styling blocks for NSDI/SIGCOMM/IMC
+- `prompt_templates.md`: AI image generation prompt skeletons per archetype (architecture overview, concept illustration, comparison schematic, deployment diagram)
+- `tikz_skeletons.md`: TikZ starter templates per archetype (pipeline flow, component detail, taxonomy)
+- `figure_spec_template.md`: per-figure spec template (filled during spec mode, consumed during generate mode)
 
 **examples/** contains the `project_context.md` template and a fully synthetic completed example (`example_project_context.md`).
 

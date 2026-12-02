@@ -10,7 +10,7 @@ Related work is a positioning tool, not a literature survey. It should be under 
 
 Two strategies:
 
-**Post-evaluation placement** (most systems papers): Related work appears AFTER the evaluation. This is a confidence signal — "you'll understand why existing work is insufficient only after seeing our results." Use when novelty is primarily empirical.
+**Post-evaluation placement** (most systems papers): Related work appears AFTER the evaluation. This is a confidence signal: "you'll understand why existing work is insufficient only after seeing our results." Use when novelty is primarily empirical.
 
 **Integrated into background** (most ML papers): Related work is woven into the background/motivation section. Use when the paper needs to establish a landscape before the contribution makes sense.
 
@@ -22,7 +22,7 @@ Two strategies:
 
 **Function**: Group prior work into 2–4 categories, each with a named limitation.
 
-**How to do it**: Name categories by approach type (e.g., "Rule-based / Learned / Hybrid"), not by individual paper. Never more than 4 categories — more signals the author hasn't found the right abstraction.
+**How to do it**: Name categories by approach type (e.g., "Rule-based / Learned / Hybrid"), not by individual paper. Never more than 4 categories; more signals the author hasn't found the right abstraction.
 
 **Test**: Can the reader hold the full taxonomy in working memory?
 
@@ -54,7 +54,7 @@ Two strategies:
 
 2. **Symmetric treatment**: Don't give equal space to every category. Weight toward what matters for positioning YOUR paper.
 
-3. **Missing the positioning sentence**: Without it, reviewers will ask "how is this different from X?" Don't make them guess — state it explicitly.
+3. **Missing the positioning sentence**: Without it, reviewers will ask "how is this different from X?" Don't make them guess; state it explicitly.
 
 4. **Tutorial paragraphs**: Don't explain foundational concepts the venue audience already knows. If you're submitting to SIGCOMM, don't explain TCP.
 

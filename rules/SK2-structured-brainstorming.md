@@ -1,6 +1,6 @@
-## Structured Brainstorming — The Skill's Centerpiece
+## Structured Brainstorming: The Skill's Centerpiece
 
-**The biggest obstacle for students isn't writing — it's that their ideas live as unstructured intuitions.** They know something is interesting but can't articulate what or why. The brainstorming process transforms scattered thinking into a precise project context that drives every section of the paper.
+**The biggest obstacle for students isn't writing; it's that their ideas live as unstructured intuitions.** They know something is interesting but can't articulate what or why. The brainstorming process transforms scattered thinking into a precise project context that drives every section of the paper.
 
 ### How It Works
 
@@ -20,5 +20,5 @@ Walk the author through the 6 phases interactively. The phases are:
 - **Go phase by phase.** Don't skip ahead. Phase 1 (the problem) must be clear before Phase 2 (the contribution) makes sense.
 - **"I don't know" is a valid answer.** Flag it as an open question and move on. Gaps discovered now are cheap to fix; gaps discovered during review are expensive.
 - **Push back on vague answers.** "It's faster" → "Faster for whom? By how much? On what workload?" Every answer should be specific enough to appear in the paper.
-- **Distinguish structural from quantitative.** "Existing tools aren't accurate enough" is quantitative — it motivates more experiments. "Existing tools assume stationarity, which fails on non-stationary workloads" is structural — it motivates a new approach. Papers need structural gaps.
+- **Distinguish structural from quantitative.** "Existing tools aren't accurate enough" is quantitative; it motivates more experiments. "Existing tools assume stationarity, which fails on non-stationary workloads" is structural; it motivates a new approach. Papers need structural gaps.
 - **After all phases, generate `project_context.md`** using the template in `examples/project_context.md`. See `examples/example_project_context.md` for a synthetic example of what a complete project context looks like.

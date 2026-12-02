@@ -1,4 +1,4 @@
-# Mechanical Gate — the single greppable style audit
+# Mechanical Gate: the single greppable style audit
 
 > The ONE place for every mechanically detectable style rule. Merges what used to live in three
 > separate grep scripts (de-AI, Elements-of-Style, hardening) plus the base voice profile's
@@ -13,7 +13,7 @@ followability, coherence, grounding) are the Semantic Gate's S rules, run by the
 
 ---
 
-## Part A — Banned constructions (fix every hit)
+## Part A: Banned constructions (fix every hit)
 
 Each rule states the ban, then a wrong→right example.
 
