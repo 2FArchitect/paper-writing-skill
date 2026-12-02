@@ -22,7 +22,8 @@ The paper's own additions live in <project>/.paper-writing/:
   rules/*.yml        a file with the same `id` as a skill rule replaces it; one with no actor blocks
                      switches it off; any other id is a project rule, asked like the skill's.
   agents/<actor>.md  the project's additions to the reviewer's instructions (e.g. agents/facts.md for
-                     reviewer-facts), sent as part of the opening message.
+                     reviewer-facts), sent as part of the opening message. Lines that are only an
+                     HTML comment (<!-- ... -->) are the author's notes and are not sent.
 
 The reviewers are Claude Code agents (the skill's agents/, which the plugin supplies).
 
@@ -177,11 +178,14 @@ def questions(rules, actor, kind, sources):
 
 
 def project_instructions(actor, project):
-    """The project's additions to this reviewer's instructions, for the opening message, or ""."""
+    """The project's additions to this reviewer's instructions, for the opening message, or "".
+    Whole-line HTML comments are the author's notes on the file, not instructions; an inline one
+    (such as the `<!-- source -->` example) stays."""
     path = project / ".paper-writing/agents" / f"{actor}.md"
     if not path.is_file():
         return ""
-    return "This project's instructions for you:\n\n" + path.read_text(encoding="utf-8").strip()
+    text = re.sub(r"(?ms)^[ \t]*<!--.*?-->[ \t]*$\n?", "", path.read_text(encoding="utf-8")).strip()
+    return "This project's instructions for you:\n\n" + text
 
 
 def section_heading(review_copy, n):
