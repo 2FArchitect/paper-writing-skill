@@ -24,10 +24,10 @@ show; the checklists surface violations that would otherwise survive to peer rev
 
 ## The empirical basis
 
-The rules are patterns, not prescriptions. They come from reconstructing how papers were actually
-written and revised (full edit histories across 7,600+ Overleaf edits, 100+ tex versions, and 5
-peer-review cycles) classifying every advisor intervention by type and impact, and keeping the
-patterns that correlated with acceptance. See
+The rules are patterns, do not treat them as prescriptions. They come from reconstructing how 
+papers were actually written and revised (full edit histories across 7,600+ Overleaf edits, 100+ 
+tex versions, and 5 peer-review cycles) classifying every advisor intervention by type and impact, 
+and keeping the patterns that correlated with acceptance. See
 [*The Paper Behind the Paper*](https://sites.cs.ucsb.edu/~arpitgupta/blog/the-paper-behind-the-paper.html).
 
 This forensic approach surfaces things prescriptive guides miss. The **key abstraction** (the

@@ -6,9 +6,9 @@ An effective introduction follows a 6-move sequence. Each move has a specific fu
 
 ### The Introduction Is Written Twice
 
-**Draft 0** is written early (before the evaluation) as a framing scaffold. It covers Moves 1–5 (Stakes through Contributions) in rough form. Its purpose is to set guardrails: what is the paper trying to show? Draft 0 clarifies thinking and constrains what experiments need to be run. It is explicitly disposable.
+Write **Draft 0** early (before the evaluation) as a framing scaffold. It covers Moves 1–5 (Stakes through Contributions) in rough form. Its purpose is to set guardrails: what is the paper trying to show? Draft 0 clarifies thinking and constrains which experiments to run. It is explicitly disposable.
 
-**The final introduction** is rewritten from scratch after the evaluation is complete. Now Move 6 (Results Preview) can be filled with real numbers, and Moves 3–5 can be sharpened to match what the evidence actually supports. The final introduction promises exactly what the paper delivers, no more, no less. Draft 0 is reference material for the rewrite, not a starting point for editing.
+Rewrite **the final introduction** from scratch after the evaluation is complete. Now fill Move 6 (Results Preview) with real numbers, and sharpen Moves 3–5 to match what the evidence actually supports. The final introduction promises exactly what the paper delivers, no more, no less. Draft 0 is reference material for the rewrite; do not use it as a starting point for editing.
 
 ---
 

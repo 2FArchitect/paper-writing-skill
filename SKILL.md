@@ -22,7 +22,7 @@ hooks:
 
 ## How This Skill Works
 
-This skill encodes the writing methodology of the [Systems and Networking Lab (SNL)](https://github.com/SNL-UCSB) at UC Santa Barbara, derived from forensic analysis of 6 papers (8 submissions), 7,600+ Overleaf edits, 100+ tex file versions, and 5 peer review processes. See [*The Paper Behind the Paper*](https://sites.cs.ucsb.edu/~arpitgupta/blog/the-paper-behind-the-paper.html) for the full analysis. It works out of the box; the default rules are calibrated and battle-tested.
+This skill encodes the writing methodology of the [Systems and Networking Lab (SNL)](https://github.com/SNL-UCSB) at UC Santa Barbara, derived from forensic analysis of 6 papers (8 submissions), 7,600+ Overleaf edits, 100+ tex file versions, and 5 peer review processes. See [*The Paper Behind the Paper*](https://sites.cs.ucsb.edu/~arpitgupta/blog/the-paper-behind-the-paper.html) for the full analysis. It works out of the box; the default rules are calibrated and tested in practice.
 
 ### Three Layers
 
@@ -109,11 +109,11 @@ Every paper goes through these stages in order. Claude identifies which stage th
 
 The introduction is written **twice**. This is the most impactful principle in the entire system (Principle 1).
 
-**Draft 0 Introduction** comes first. It is a framing scaffold (stakes, problem gap, rough contribution claims) that sets guardrails for the evaluation. Draft 0 clarifies what the paper is *trying* to show. It is explicitly disposable: it probably will not survive to the final version. Writing is a thinking tool, not just a communication tool: Draft 0 forces the student to externalize their framing before designing experiments.
+**Draft 0 Introduction** comes first. It is a framing scaffold (stakes, problem gap, rough contribution claims) that sets guardrails for the evaluation. Draft 0 clarifies what the paper is *trying* to show. It is explicitly disposable: it probably will not survive to the final version. Writing is a thinking tool as well as a communication tool: Draft 0 forces the student to externalize their framing before designing experiments.
 
 **The evaluation** comes next, constrained by Draft 0's guardrails. Then Design, Background, and Related Work.
 
-**The final introduction** is rewritten from scratch after the evaluation is complete. It promises exactly what the evidence supports, no more, no less. Draft 0 is reference material, not a starting point for editing. If the user asks to skip Draft 0 and go straight to evaluation, explain that evaluation without framing guardrails produces experiments that don't build toward a unified argument.
+Rewrite **the final introduction** from scratch after the evaluation is complete. It promises exactly what the evidence supports, no more, no less. Draft 0 is reference material; do not use it as a starting point for editing. If the user asks to skip Draft 0 and go straight to evaluation, explain that evaluation without framing guardrails produces experiments that don't build toward a unified argument.
 
 **Modes**: `/paper-writing draft <section>` for each section; `/paper-writing rewrite intro` for the final introduction; `/paper-writing rewrite <section>` for any section whose framing changed. Polish or rewrite: if the paper's identity (what it claims to be about) is stable, polish; if the identity needs to change, rewrite from scratch (Principle 5: structural rewrites over incremental editing). The signal that a rewrite is needed: the introduction promises something the evaluation doesn't deliver.
 

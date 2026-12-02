@@ -36,7 +36,7 @@ Most students skip straight to describing their system. That's backwards. Review
 
 ### 2.1 The Core Claim
 
-8. **Complete this sentence: "This paper shows that ______."** Not "proposes" or "introduces", *shows*. The verb forces you to state a finding, not an activity. If you can't complete it, you don't yet know your contribution.
+8. **Complete this sentence: "This paper shows that ______."** Use *shows*: the verb forces you to state a finding, not an activity. Avoid "proposes" or "introduces". If you can't complete it, you don't yet know your contribution.
 
 9. **What is the ONE thing a reader should remember after skimming for 60 seconds?** If your answer is a list, you haven't found the core insight yet. Boil it down to one sentence. This becomes your key abstraction (Introduction Move 3).
 

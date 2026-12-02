@@ -100,7 +100,7 @@ Late-stage compression is a universal part of the writing process. This document
 |---|---|
 | 10–20% | Draft was already close to final form. Light polish needed. |
 | 30–50% | Normal. The authors now know what matters vs. what was interesting to write about. |
-| 50–65% | Crisis compression: the framing changed fundamentally. Content was cut because the narrative shifted, not because it was wordy. |
+| 50–65% | Crisis compression: the framing changed fundamentally. The authors cut content because the narrative shifted, not because it was wordy. |
 | >65% | Likely indicates a structural rewrite, not just compression. |
 
 ---

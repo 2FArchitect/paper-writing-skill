@@ -1,4 +1,4 @@
-## Structured Brainstorming: The Skill's Centerpiece
+## Structured Brainstorming: The Skill's Main Step
 
 **The biggest obstacle for students isn't writing; it's that their ideas live as unstructured intuitions.** They know something is interesting but can't articulate what or why. The brainstorming process transforms scattered thinking into a precise project context that drives every section of the paper.
 
